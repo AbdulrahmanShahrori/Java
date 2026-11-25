@@ -21,59 +21,69 @@ public class FrmExercise9 extends javax.swing.JFrame {
         initComponents();
     }
 
-    public boolean validateNum(JTextField txt)
+    public boolean validateDigit(JTextField txt)
+    {
+        boolean valid = true;
+        
+        txt.setText(txt.getText().trim());
+        
+        String text = txt.getText();
+        
+        for (int i = 0; i < text.length(); i++) {
+            
+            if(!Character.isDigit(text.charAt(i)))
+            {
+                valid = false;
+            }
+        }
+        
+        return valid;
+    }
+    
+    public boolean validate(JTextField txt)
     {
         txt.setText(txt.getText().trim());
         
-        String strNum = txt.getText();
+        String value = txt.getText();
         
-        String msg = null;
+        boolean valid = true;
         
-        if(strNum.isEmpty())
+        if(value.isEmpty())
         {
-            msg = "cannot be empty";
-        }
-        
-        else if(strNum.length() != 10)
-        {
-            msg = "should be 10 digits only";
-        }
-        
-        else if((txt.getName().equals("txtNum1") && txt.getName().equals("txtNum2")) && strNum.length() > 10)
-        {
-            msg = "is too large, should be 10 digits or less";
-        }
-        
-        else
-        {
-            try
-            {
-                int n = Integer.parseInt(txt.getText());
-            }
+            lblMsg.setText(txt.getName() + " is required");
             
-            catch(Exception e)
-            {
-                msg = "should be digits only";
-            }
+            valid = false;
         }
         
-        if(msg != null)
+        else if(value.length() > 10)
         {
-            txt.setBorder(BorderFactory.createLineBorder(Color.red));
+            lblMsg.setText(txt.getName() + " is too long, should be 10 digits only");
             
+            valid = false;
+        }
+        
+        if(!validateDigit(txt))
+        {
+            lblMsg.setText(txt.getName() + " should be digits only");
+            
+            valid = false;
+        }
+        
+        if(!valid)
+        {
             txt.requestFocus();
             
-            lblMsg.setText(txt.getName() + " " + msg);
+            txt.setBorder(BorderFactory.createLineBorder(Color.red));            
         }
         
         else
         {
-            txt.setBorder(BorderFactory.createLineBorder(Color.lightGray));
-            
             lblMsg.setText("");
+            
+            txt.setBorder(BorderFactory.createLineBorder(Color.lightGray));
         }
         
-        return (msg == null);
+        return valid;
     }
     
     /**
@@ -130,7 +140,6 @@ public class FrmExercise9 extends javax.swing.JFrame {
         txtResult.setEditable(false);
 
         lblMsg.setForeground(new java.awt.Color(204, 0, 51));
-        lblMsg.setText("jLabel5");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -199,15 +208,22 @@ public class FrmExercise9 extends javax.swing.JFrame {
 
     private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
         
-        int n1 = Integer.parseInt(txtNum1.getText());
-        
-        int n2 = Integer.parseInt(txtNum2.getText());
-        
-        int sum = n1 + n2;
-        
-        validateNum(txtNationalID);
-        
-        txtResult.setText(sum + "");
+        if(validate(txtNationalID) && validate(txtNum1) && validate(txtNum2))
+        {
+            int n1 = Integer.parseInt(txtNum1.getText().trim());
+            
+            int n2 = Integer.parseInt(txtNum2.getText().trim());
+            
+            int sum = n1 + n2;
+            
+            txtNationalID.setText(txtNationalID.getText().trim());
+            
+            txtNum1.setText(txtNum1.getText().trim());
+            
+            txtNum2.setText(txtNum2.getText().trim());
+            
+            txtResult.setText(sum + "");
+        }
     }//GEN-LAST:event_btnAddActionPerformed
 
     /**
