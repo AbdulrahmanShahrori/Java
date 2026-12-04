@@ -4,6 +4,8 @@
  */
 package edu.zuj.studentregistrationportal;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author Family
@@ -44,8 +46,14 @@ public class FrmLogin extends javax.swing.JFrame {
         lblPassword.setText("Password");
 
         btnLogin.setBackground(new java.awt.Color(0, 204, 0));
+        btnLogin.setForeground(new java.awt.Color(0, 0, 0));
         btnLogin.setText("Login");
         btnLogin.setOpaque(true);
+        btnLogin.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLoginActionPerformed(evt);
+            }
+        });
 
         txtPassword.setName("Password"); // NOI18N
 
@@ -88,6 +96,23 @@ public class FrmLogin extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoginActionPerformed
+       
+        String email = txtEmail.getText().trim();
+        
+        if(email.contains("@std-zuj.edu.jo"))
+        {
+            JOptionPane.showMessageDialog(null, "Login Successful");
+        }
+        
+        else
+        {
+            JOptionPane.showMessageDialog(null, "Incorrect Email");
+            
+            txtEmail.requestFocus();
+        }
+    }//GEN-LAST:event_btnLoginActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -121,6 +146,8 @@ public class FrmLogin extends javax.swing.JFrame {
                 new FrmLogin().setVisible(true);
             }
         });
+        
+        
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
