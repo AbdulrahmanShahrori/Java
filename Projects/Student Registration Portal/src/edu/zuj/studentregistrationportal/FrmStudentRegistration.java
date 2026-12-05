@@ -399,7 +399,10 @@ public class FrmStudentRegistration extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
+        btnEnroll.setBackground(new java.awt.Color(0, 153, 51));
+        btnEnroll.setForeground(new java.awt.Color(0, 0, 0));
         btnEnroll.setText("Enroll");
+        btnEnroll.setOpaque(true);
         btnEnroll.addActionListener(this::btnEnrollActionPerformed);
 
         lblMsg.setForeground(new java.awt.Color(153, 0, 0));
@@ -506,7 +509,7 @@ public class FrmStudentRegistration extends javax.swing.JFrame {
         if(validate(txtFirstName) && validate(txtSecondName) && validate(txtThirdName) && validate(txtLastName) && validate(txtNationalID) && validate(txtNationality) &&
                 validate(txtBirthPlace) && validate(txtSchoolName) && validate(txtCountry) && validate(txtHighSchoolGPA) && validate(txtCredit) && !enrolled)
         {
-            int ID = initialID++;
+            int ID = ++initialID;
             
             String email = ID + "@std-zuj.edu.jo";
             

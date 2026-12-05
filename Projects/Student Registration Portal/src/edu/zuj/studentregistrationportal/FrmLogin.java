@@ -134,7 +134,7 @@ public class FrmLogin extends javax.swing.JFrame {
         
         else
         {
-            txt.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY));
+            txt.setBorder(BorderFactory.createLineBorder(Color.lightGray));
             
             lblMsg.setForeground(Color.green);
             
