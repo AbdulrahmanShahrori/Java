@@ -441,6 +441,8 @@ public class FrmStudentRegistration extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
+    public static boolean enrolled = false;
+    
     public static int initialID = 202610001;
     
     public static String initailEmail = initialID + "@std-zuj.edu.jo";
@@ -457,32 +459,32 @@ public class FrmStudentRegistration extends javax.swing.JFrame {
         
         boolean valid = true;
         
-        if(value.isEmpty())
+        if(value.isEmpty() && !txt.getName().equals("Credit Hours"))
         {
             lblMsg.setText(txt.getName() + " is required");
             
             valid = false;
         }
         
-        if(txt.getName() == "National ID" && !value.isEmpty() && value.length() != 10)
-        {
-            lblMsg.setText("National ID should be 10 digits only");
-            
-            valid = false;
-        }
-        
-        if(rdTransfer.isSelected() && txtCredit.getText().isEmpty())
+        else if(rdTransfer.isSelected() && txt.getName().equals("Credit Hours") && txtCredit.getText().isEmpty())
         {
             lblMsg.setText("Please enter your credit");
             
             valid = false;
         }
         
+        if(txt.getName().equals("National ID") && !value.isEmpty() && value.length() != 10)
+        {
+            lblMsg.setText("National ID should be 10 digits only");
+            
+            valid = false;
+        }      
+                
         if(!valid)
         {
             txt.requestFocus();
             
-            txt.setBorder(BorderFactory.createLineBorder(Color.red));
+            txt.setBorder(BorderFactory.createLineBorder(Color.red));           
         }
         
         else
@@ -502,7 +504,7 @@ public class FrmStudentRegistration extends javax.swing.JFrame {
     private void btnEnrollActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEnrollActionPerformed
         
         if(validate(txtFirstName) && validate(txtSecondName) && validate(txtThirdName) && validate(txtLastName) && validate(txtNationalID) && validate(txtNationality) &&
-                validate(txtBirthPlace) && validate(txtSchoolName) && validate(txtCountry) && validate(txtHighSchoolGPA) && validate(txtCredit))
+                validate(txtBirthPlace) && validate(txtSchoolName) && validate(txtCountry) && validate(txtHighSchoolGPA) && validate(txtCredit) && !enrolled)
         {
             int ID = initialID++;
             
@@ -515,6 +517,13 @@ public class FrmStudentRegistration extends javax.swing.JFrame {
             IDs.push(ID);
             
             emails.push(email);
+            
+            enrolled = true;
+        }
+        
+        else if(enrolled)
+        {
+            lblMsg.setText("Student already enrolled");
         }
     }//GEN-LAST:event_btnEnrollActionPerformed
 
