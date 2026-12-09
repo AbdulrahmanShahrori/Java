@@ -85,6 +85,7 @@ public class FrmStudentRegistration extends javax.swing.JFrame {
         txtCredit = new javax.swing.JTextField();
         btnEnroll = new javax.swing.JButton();
         lblMsg = new javax.swing.JLabel();
+        btnMainPage = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Student Enrollment Form");
@@ -228,7 +229,7 @@ public class FrmStudentRegistration extends javax.swing.JFrame {
                     .addComponent(cmbBirthMonth, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(cmbBirthDay, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(cmbBirthYear, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(10, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pnlHighSchoolAcademicInfo.setBorder(javax.swing.BorderFactory.createTitledBorder("High School Academic Info"));
@@ -402,10 +403,14 @@ public class FrmStudentRegistration extends javax.swing.JFrame {
         btnEnroll.setBackground(new java.awt.Color(0, 153, 51));
         btnEnroll.setForeground(new java.awt.Color(0, 0, 0));
         btnEnroll.setText("Enroll");
-        btnEnroll.setOpaque(true);
         btnEnroll.addActionListener(this::btnEnrollActionPerformed);
 
         lblMsg.setForeground(new java.awt.Color(153, 0, 0));
+
+        btnMainPage.setBackground(new java.awt.Color(0, 153, 51));
+        btnMainPage.setForeground(new java.awt.Color(0, 0, 0));
+        btnMainPage.setText("Go to Main Page");
+        btnMainPage.addActionListener(this::btnMainPageActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -420,9 +425,11 @@ public class FrmStudentRegistration extends javax.swing.JFrame {
                     .addComponent(lblMsg, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
             .addGroup(layout.createSequentialGroup()
-                .addGap(338, 338, 338)
+                .addGap(142, 142, 142)
                 .addComponent(btnEnroll, javax.swing.GroupLayout.PREFERRED_SIZE, 204, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnMainPage, javax.swing.GroupLayout.PREFERRED_SIZE, 204, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(142, 142, 142))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -435,9 +442,11 @@ public class FrmStudentRegistration extends javax.swing.JFrame {
                 .addComponent(pnlUniversityInfo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(lblMsg, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(btnEnroll)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 12, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnEnroll)
+                    .addComponent(btnMainPage))
+                .addContainerGap())
         );
 
         pack();
@@ -446,7 +455,7 @@ public class FrmStudentRegistration extends javax.swing.JFrame {
 
     public static boolean enrolled = false;
     
-    public static int initialID = 202610001;
+    public static int initialID = 202610000;
     
     public static String initailEmail = initialID + "@std-zuj.edu.jo";
     
@@ -460,6 +469,12 @@ public class FrmStudentRegistration extends javax.swing.JFrame {
         
         String value = txt.getText();
         
+        int gpa = 0;
+        
+        if(!txtHighSchoolGPA.getText().isEmpty())
+        {
+            gpa = Integer.parseInt(txtHighSchoolGPA.getText());
+        }
         boolean valid = true;
         
         if(value.isEmpty() && !txt.getName().equals("Credit Hours"))
@@ -482,19 +497,50 @@ public class FrmStudentRegistration extends javax.swing.JFrame {
             
             valid = false;
         }      
+        
+        if(txt.getName().equals("High School GPA") && gpa < 75)
+        {
+            lblMsg.setText("GPA not enough to enroll");
                 
+            valid = false;
+        }
+        
+        else if(txt.getName().equals("High School GPA") && (gpa > 100 || gpa < 1))
+        {
+            lblMsg.setText("GPA out of range");
+            
+            valid = false;
+        }
+        
+        if(txt.getName().equals("National ID") || txt.getName().equals("Credit Hours") || txt.getName().equals("High School GPA"))
+        {
+            for (int i = 0; i < value.length(); i++) {
+                
+                if(!Character.isDigit(value.charAt(i)))
+                {
+                    lblMsg.setText(txt.getName() + " should be digits only");
+                    
+                    valid = false;
+                }
+            }
+        }
+        
         if(!valid)
         {
             txt.requestFocus();
             
-            txt.setBorder(BorderFactory.createLineBorder(Color.red));           
+            txt.setBorder(BorderFactory.createLineBorder(Color.red));
+            
+            lblMsg.setForeground(Color.red);
         }
         
         else
-        {
-            lblMsg.setText("");
-            
+        {            
             txt.setBorder(BorderFactory.createLineBorder(Color.lightGray));
+            
+            lblMsg.setForeground(Color.green);
+            
+            lblMsg.setText("Welcome to Al-Zaytoonah University, " + txtFirstName.getText() + "!");
         }
         
         return valid;
@@ -538,6 +584,21 @@ public class FrmStudentRegistration extends javax.swing.JFrame {
 
     }//GEN-LAST:event_rdNewActionPerformed
 
+    private void btnMainPageActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMainPageActionPerformed
+        
+        if(enrolled)
+        {
+            new FrmMainPage().setVisible(true);
+            
+            this.dispose();
+        }
+        
+        else
+        {
+            lblMsg.setText("You cannot access the main page unless you are enrolled");
+        }
+    }//GEN-LAST:event_btnMainPageActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -565,6 +626,7 @@ public class FrmStudentRegistration extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnEnroll;
+    private javax.swing.JButton btnMainPage;
     private javax.swing.JComboBox<String> cmbBirthDay;
     private javax.swing.JComboBox<String> cmbBirthMonth;
     private javax.swing.JComboBox<String> cmbBirthYear;

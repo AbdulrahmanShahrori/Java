@@ -41,7 +41,6 @@ public class FrmWelcome extends javax.swing.JFrame {
         btnRegister.setBackground(new java.awt.Color(0, 153, 51));
         btnRegister.setForeground(new java.awt.Color(0, 0, 0));
         btnRegister.setText("Register");
-        btnRegister.setOpaque(true);
         btnRegister.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnRegisterActionPerformed(evt);
@@ -51,12 +50,15 @@ public class FrmWelcome extends javax.swing.JFrame {
         btnLogin.setBackground(new java.awt.Color(0, 153, 51));
         btnLogin.setForeground(new java.awt.Color(0, 0, 0));
         btnLogin.setText("Login");
-        btnLogin.setOpaque(true);
+        btnLogin.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLoginActionPerformed(evt);
+            }
+        });
 
         btnExit.setBackground(new java.awt.Color(0, 153, 51));
         btnExit.setForeground(new java.awt.Color(0, 0, 0));
         btnExit.setText("Exit");
-        btnExit.setOpaque(true);
         btnExit.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnExitActionPerformed(evt);
@@ -102,8 +104,18 @@ public class FrmWelcome extends javax.swing.JFrame {
     }//GEN-LAST:event_btnExitActionPerformed
 
     private void btnRegisterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegisterActionPerformed
-        // TODO add your handling code here:
+        
+        new FrmStudentRegistration().setVisible(true);
+        
+        this.dispose();
     }//GEN-LAST:event_btnRegisterActionPerformed
+
+    private void btnLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoginActionPerformed
+        
+        new FrmLogin().setVisible(true);
+        
+        this.dispose();
+    }//GEN-LAST:event_btnLoginActionPerformed
 
     /**
      * @param args the command line arguments
