@@ -8,14 +8,14 @@ package edu.zuj.studentregistrationportal;
  *
  * @author User
  */
-public class FrmCourseCatalouge extends javax.swing.JFrame {
+public class FrmCourseCatalogue extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmCourseCatalouge.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmCourseCatalogue.class.getName());
 
     /**
      * Creates new form FrmCourseCatalouge2
      */
-    public FrmCourseCatalouge() {
+    public FrmCourseCatalogue() {
         initComponents();
     }
 
@@ -100,6 +100,7 @@ public class FrmCourseCatalouge extends javax.swing.JFrame {
         btnOS = new javax.swing.JButton();
         pnlCourseInfo = new javax.swing.JPanel();
         lblCourseInfo = new javax.swing.JLabel();
+        btnReturn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Course Catalouge");
@@ -615,20 +616,28 @@ public class FrmCourseCatalouge extends javax.swing.JFrame {
         lblCourseInfo.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         lblCourseInfo.setVerticalAlignment(javax.swing.SwingConstants.TOP);
 
+        btnReturn.setText("Return to Main Page");
+        btnReturn.addActionListener(this::btnReturnActionPerformed);
+
         javax.swing.GroupLayout pnlCourseInfoLayout = new javax.swing.GroupLayout(pnlCourseInfo);
         pnlCourseInfo.setLayout(pnlCourseInfoLayout);
         pnlCourseInfoLayout.setHorizontalGroup(
             pnlCourseInfoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlCourseInfoLayout.createSequentialGroup()
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlCourseInfoLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(lblCourseInfo, javax.swing.GroupLayout.DEFAULT_SIZE, 266, Short.MAX_VALUE)
+                .addGroup(pnlCourseInfoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(btnReturn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lblCourseInfo, javax.swing.GroupLayout.DEFAULT_SIZE, 266, Short.MAX_VALUE))
                 .addContainerGap())
         );
         pnlCourseInfoLayout.setVerticalGroup(
             pnlCourseInfoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlCourseInfoLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(lblCourseInfo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(lblCourseInfo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(btnReturn)
+                .addContainerGap())
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -962,6 +971,13 @@ public class FrmCourseCatalouge extends javax.swing.JFrame {
         lblCourseInfo.setText("<html>Course ID: 320987<br>Prerequisites: none<br>Instructors:<br>1- Dr.X<br>2- Dr.Y<br>3- Dr.Z</html>");
     }//GEN-LAST:event_btnAdvTopicsinCompSciActionPerformed
 
+    private void btnReturnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReturnActionPerformed
+
+        new FrmMainPage().setVisible(true);
+        
+        this.dispose();
+    }//GEN-LAST:event_btnReturnActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -984,7 +1000,7 @@ public class FrmCourseCatalouge extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new FrmCourseCatalouge().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new FrmCourseCatalogue().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -1044,6 +1060,7 @@ public class FrmCourseCatalouge extends javax.swing.JFrame {
     private javax.swing.JButton btnRemedialAr;
     private javax.swing.JButton btnRemedialComp;
     private javax.swing.JButton btnRemedialEng;
+    private javax.swing.JButton btnReturn;
     private javax.swing.JButton btnSWE;
     private javax.swing.JButton btnSpecialProgLang;
     private javax.swing.JButton btnSport;

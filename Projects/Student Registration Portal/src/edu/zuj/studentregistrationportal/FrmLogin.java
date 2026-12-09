@@ -118,15 +118,45 @@ public class FrmLogin extends javax.swing.JFrame {
         
         if(value.isEmpty())
         {
-            lblMsg.setForeground(Color.red);
-            
-            lblMsg.setText("Invalid Email or password");
+            lblMsg.setText(txt.getName() + " is required");
                         
             valid = false;
         }
-                        
+        
+        if(txt.getName().equals("Email") && !value.contains("@std-zuj.edu.jo"))
+        {
+            lblMsg.setText("Invalid Email");
+                                    
+            valid = false;
+        }
+        
+        if(txt.getName().equals("Email") && value.startsWith("@"))
+        {
+            lblMsg.setText("Invalid Email, must start with your ID");
+            
+            valid = false;
+        }
+        
+        int ch = 0;
+        
+        if(txt.getName().equals("Email") && value.contains("@std-zuj.edu.jo"))
+        {
+            while(value.charAt(ch) != '@')
+            {
+                if(!Character.isDigit(value.charAt(ch)))
+                {
+                    lblMsg.setText("Invalid Email, must start with your ID");
+
+                    valid = false;
+                }
+
+                ch++;
+            }
+        }
         if(!valid)
         {
+            lblMsg.setForeground(Color.red);
+            
             txt.setBorder(BorderFactory.createLineBorder(Color.red));
             
             txt.requestFocus();
@@ -135,10 +165,6 @@ public class FrmLogin extends javax.swing.JFrame {
         else
         {
             txt.setBorder(BorderFactory.createLineBorder(Color.lightGray));
-            
-            lblMsg.setForeground(Color.green);
-            
-            lblMsg.setText("Login successful");
         }
         
         return valid;
@@ -146,9 +172,16 @@ public class FrmLogin extends javax.swing.JFrame {
     
     private void btnLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoginActionPerformed
        
-        validate(txtEmail);
-        
-        validate(txtPassword);
+        if(validate(txtEmail) && validate(txtPassword))
+        {
+            lblMsg.setForeground(Color.green);
+            
+            lblMsg.setText("Login successful");
+            
+            new FrmMainPage().setVisible(true);
+            
+            this.dispose();
+        }
     }//GEN-LAST:event_btnLoginActionPerformed
 
     /**
