@@ -8,8 +8,6 @@ import java.awt.Color;
 import javax.swing.BorderFactory;
 import javax.swing.JTextField;
 
-import java.util.Stack;
-
 /**
  *
  * @author User
@@ -23,6 +21,8 @@ public class FrmStudentRegistration extends javax.swing.JFrame {
      */
     public FrmStudentRegistration() {
         initComponents();
+        
+        getContentPane().setBackground(Color.getColor("204,255,204"));
     }
 
     /**
@@ -89,8 +89,10 @@ public class FrmStudentRegistration extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Student Enrollment Form");
+        setBackground(new java.awt.Color(204, 255, 204));
         setResizable(false);
 
+        pnlPersonalInfo.setBackground(new java.awt.Color(51, 153, 0));
         pnlPersonalInfo.setBorder(javax.swing.BorderFactory.createTitledBorder("Personal Info"));
 
         lblFirstName.setText("First Name");
@@ -123,10 +125,12 @@ public class FrmStudentRegistration extends javax.swing.JFrame {
 
         lblGender.setText("Gender");
 
+        rdMale.setBackground(new java.awt.Color(51, 153, 0));
         genderGroup.add(rdMale);
         rdMale.setSelected(true);
         rdMale.setText("Male");
 
+        rdFemale.setBackground(new java.awt.Color(51, 153, 0));
         genderGroup.add(rdFemale);
         rdFemale.setText("Female");
 
@@ -232,6 +236,7 @@ public class FrmStudentRegistration extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
+        pnlHighSchoolAcademicInfo.setBackground(new java.awt.Color(51, 153, 0));
         pnlHighSchoolAcademicInfo.setBorder(javax.swing.BorderFactory.createTitledBorder("High School Academic Info"));
 
         lblSchoolName.setText("School Name");
@@ -305,6 +310,7 @@ public class FrmStudentRegistration extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
+        pnlUniversityInfo.setBackground(new java.awt.Color(51, 153, 0));
         pnlUniversityInfo.setBorder(javax.swing.BorderFactory.createTitledBorder("University Profile and Academic Info"));
 
         lblUniversityID.setText("University ID");
@@ -326,11 +332,13 @@ public class FrmStudentRegistration extends javax.swing.JFrame {
 
         lblStatus.setText("New/Transfer");
 
+        rdNew.setBackground(new java.awt.Color(51, 153, 0));
         statusGroup.add(rdNew);
         rdNew.setSelected(true);
         rdNew.setText("New");
         rdNew.addActionListener(this::rdNewActionPerformed);
 
+        rdTransfer.setBackground(new java.awt.Color(51, 153, 0));
         statusGroup.add(rdTransfer);
         rdTransfer.setText("Transfer");
 
@@ -403,6 +411,8 @@ public class FrmStudentRegistration extends javax.swing.JFrame {
         btnEnroll.setBackground(new java.awt.Color(0, 153, 51));
         btnEnroll.setForeground(new java.awt.Color(0, 0, 0));
         btnEnroll.setText("Enroll");
+        btnEnroll.setContentAreaFilled(false);
+        btnEnroll.setOpaque(true);
         btnEnroll.addActionListener(this::btnEnrollActionPerformed);
 
         lblMsg.setForeground(new java.awt.Color(153, 0, 0));
@@ -410,6 +420,8 @@ public class FrmStudentRegistration extends javax.swing.JFrame {
         btnMainPage.setBackground(new java.awt.Color(0, 153, 51));
         btnMainPage.setForeground(new java.awt.Color(0, 0, 0));
         btnMainPage.setText("Go to Main Page");
+        btnMainPage.setContentAreaFilled(false);
+        btnMainPage.setOpaque(true);
         btnMainPage.addActionListener(this::btnMainPageActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -457,12 +469,8 @@ public class FrmStudentRegistration extends javax.swing.JFrame {
     
     public static int initialID = 202610000;
     
-    public static String initailEmail = initialID + "@std-zuj.edu.jo";
-    
-    public static Stack<String> emails = new Stack<>();
-    
-    public static Stack<Integer> IDs = new Stack<>();
-    
+    public static String initailEmail = initialID + "@std-zuj.edu.jo"; 
+       
     public boolean validate(JTextField txt)
     {
         txt.setText(txt.getText().trim());
@@ -562,11 +570,7 @@ public class FrmStudentRegistration extends javax.swing.JFrame {
             txtUniversityID.setText(ID + "");
             
             txtUniversityEmail.setText(email);
-            
-            IDs.push(ID);
-            
-            emails.push(email);
-            
+                       
             enrolled = true;
         }
         

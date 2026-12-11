@@ -4,6 +4,8 @@
  */
 package edu.zuj.studentregistrationportal;
 
+import java.awt.Color;
+
 /**
  *
  * @author Family
@@ -15,6 +17,8 @@ public class FrmWelcome extends javax.swing.JFrame {
      */
     public FrmWelcome() {
         initComponents();
+        
+        getContentPane().setBackground(Color.getColor("204,255,204"));
     }
 
     /**
@@ -33,6 +37,7 @@ public class FrmWelcome extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Welcome");
+        setBackground(new java.awt.Color(204, 255, 204));
         setResizable(false);
 
         lblWelcome.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
@@ -41,6 +46,8 @@ public class FrmWelcome extends javax.swing.JFrame {
         btnRegister.setBackground(new java.awt.Color(0, 153, 51));
         btnRegister.setForeground(new java.awt.Color(0, 0, 0));
         btnRegister.setText("Register");
+        btnRegister.setContentAreaFilled(false);
+        btnRegister.setOpaque(true);
         btnRegister.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnRegisterActionPerformed(evt);
@@ -50,6 +57,8 @@ public class FrmWelcome extends javax.swing.JFrame {
         btnLogin.setBackground(new java.awt.Color(0, 153, 51));
         btnLogin.setForeground(new java.awt.Color(0, 0, 0));
         btnLogin.setText("Login");
+        btnLogin.setContentAreaFilled(false);
+        btnLogin.setOpaque(true);
         btnLogin.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnLoginActionPerformed(evt);
@@ -59,6 +68,8 @@ public class FrmWelcome extends javax.swing.JFrame {
         btnExit.setBackground(new java.awt.Color(0, 153, 51));
         btnExit.setForeground(new java.awt.Color(0, 0, 0));
         btnExit.setText("Exit");
+        btnExit.setContentAreaFilled(false);
+        btnExit.setOpaque(true);
         btnExit.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnExitActionPerformed(evt);

@@ -4,6 +4,8 @@
  */
 package edu.zuj.studentregistrationportal;
 
+import java.awt.Color;
+
 /**
  *
  * @author Family
@@ -15,6 +17,8 @@ public class FrmMainPage extends javax.swing.JFrame {
      */
     public FrmMainPage() {
         initComponents();
+        
+        getContentPane().setBackground(Color.getColor("204,255,204"));
     }
 
     /**
@@ -35,11 +39,12 @@ public class FrmMainPage extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Home");
+        setBackground(new java.awt.Color(204, 255, 204));
         setResizable(false);
 
-        pnlMain.setBackground(javax.swing.UIManager.getDefaults().getColor("Actions.Green"));
-        pnlMain.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED, java.awt.Color.white, null, java.awt.Color.white, java.awt.Color.green));
+        pnlMain.setBackground(new java.awt.Color(204, 255, 204));
 
+        btnCourseCatalogue.setBackground(new java.awt.Color(0, 153, 51));
         btnCourseCatalogue.setText("Course Catalouge");
         btnCourseCatalogue.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -47,13 +52,17 @@ public class FrmMainPage extends javax.swing.JFrame {
             }
         });
 
+        btnCourseRegistration.setBackground(new java.awt.Color(0, 153, 51));
+        btnCourseRegistration.setForeground(new java.awt.Color(0, 0, 0));
         btnCourseRegistration.setText("Register Courses");
+        btnCourseRegistration.setContentAreaFilled(false);
         btnCourseRegistration.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnCourseRegistrationActionPerformed(evt);
             }
         });
 
+        btnContactAdvisor.setBackground(new java.awt.Color(0, 153, 51));
         btnContactAdvisor.setText("Contact Academic Advisor");
         btnContactAdvisor.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -61,8 +70,10 @@ public class FrmMainPage extends javax.swing.JFrame {
             }
         });
 
+        btnFAQ.setBackground(new java.awt.Color(0, 153, 51));
         btnFAQ.setText("FAQ");
 
+        btnLogout.setBackground(new java.awt.Color(0, 153, 51));
         btnLogout.setText("Log out");
         btnLogout.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -143,6 +154,8 @@ public class FrmMainPage extends javax.swing.JFrame {
     private void btnCourseCatalogueActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCourseCatalogueActionPerformed
         
         new FrmCourseCatalogue().setVisible(true);
+        
+        this.dispose();
     }//GEN-LAST:event_btnCourseCatalogueActionPerformed
 
     /**
