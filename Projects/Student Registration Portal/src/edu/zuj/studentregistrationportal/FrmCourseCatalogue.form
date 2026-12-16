@@ -27,9 +27,9 @@
       <Group type="103" groupAlignment="0" attributes="0">
           <Group type="102" alignment="0" attributes="0">
               <EmptySpace max="-2" attributes="0"/>
-              <Component id="tabTabs" min="-2" pref="638" max="-2" attributes="0"/>
+              <Component id="tabTabs" pref="658" max="32767" attributes="0"/>
               <EmptySpace max="-2" attributes="0"/>
-              <Component id="pnlCourseInfo" max="32767" attributes="0"/>
+              <Component id="pnlCourseInfo" min="-2" max="-2" attributes="0"/>
               <EmptySpace max="-2" attributes="0"/>
           </Group>
       </Group>
@@ -188,7 +188,7 @@
                           <Component id="btnIslamic" alignment="0" max="32767" attributes="0"/>
                           <Component id="btnHumanCiv" alignment="0" max="32767" attributes="0"/>
                           <Component id="btnSport" alignment="0" max="32767" attributes="0"/>
-                          <Component id="btnDevandEnv" alignment="0" pref="388" max="32767" attributes="0"/>
+                          <Component id="btnDevandEnv" alignment="0" pref="409" max="32767" attributes="0"/>
                           <Component id="btnFirstAid" alignment="0" max="32767" attributes="0"/>
                           <Component id="btnPrinciplesofPsychology" alignment="0" max="32767" attributes="0"/>
                           <Component id="btnPrinciplesofGerman" alignment="0" max="32767" attributes="0"/>
@@ -315,7 +315,7 @@
                       <EmptySpace max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Component id="btnFundamentalIT" max="32767" attributes="0"/>
-                          <Component id="btnEmergingIT" pref="388" max="32767" attributes="0"/>
+                          <Component id="btnEmergingIT" pref="409" max="32767" attributes="0"/>
                           <Component id="btnDiscMath" alignment="0" max="32767" attributes="0"/>
                           <Component id="btnCompProg" alignment="0" max="32767" attributes="0"/>
                           <Component id="btnAppProg" alignment="0" max="32767" attributes="0"/>
@@ -422,9 +422,8 @@
                   <Group type="102" attributes="0">
                       <EmptySpace max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="btnDataScienceandAIProg" alignment="1" max="32767" attributes="0"/>
+                          <Component id="btnDataScienceandAIProg" alignment="1" pref="409" max="32767" attributes="0"/>
                           <Component id="btnSWE" alignment="1" max="32767" attributes="0"/>
-                          <Component id="btnCompTheory" alignment="1" max="32767" attributes="0"/>
                           <Component id="btnDB1" alignment="0" max="32767" attributes="0"/>
                           <Component id="btnCompNet" alignment="0" max="32767" attributes="0"/>
                           <Component id="btnSysAnalysisandDes" alignment="0" max="32767" attributes="0"/>
@@ -437,6 +436,7 @@
                           <Component id="btnGradProj" alignment="0" max="32767" attributes="0"/>
                           <Component id="btnGradProj2" alignment="0" max="32767" attributes="0"/>
                           <Component id="btnProfPracCamp" alignment="0" max="32767" attributes="0"/>
+                          <Component id="btnCompTheory" alignment="0" max="32767" attributes="0"/>
                       </Group>
                       <EmptySpace max="-2" attributes="0"/>
                   </Group>
@@ -749,7 +749,7 @@
                       <EmptySpace max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Component id="btnFoundationsofMath" max="32767" attributes="0"/>
-                          <Component id="btnCompMathApps" pref="388" max="32767" attributes="0"/>
+                          <Component id="btnCompMathApps" pref="409" max="32767" attributes="0"/>
                       </Group>
                       <EmptySpace max="-2" attributes="0"/>
                   </Group>
@@ -802,7 +802,7 @@
                       <EmptySpace max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Component id="btnRemedialAr" max="32767" attributes="0"/>
-                          <Component id="btnRemedialEng" pref="388" max="32767" attributes="0"/>
+                          <Component id="btnRemedialEng" pref="409" max="32767" attributes="0"/>
                           <Component id="btnRemedialComp" alignment="0" max="32767" attributes="0"/>
                       </Group>
                       <EmptySpace max="-2" attributes="0"/>
@@ -872,7 +872,7 @@
                           <Component id="btnInternetAppProg" alignment="0" max="32767" attributes="0"/>
                           <Component id="btnInternetAppProg2" alignment="0" max="32767" attributes="0"/>
                           <Component id="btnAlogrithms" alignment="0" max="32767" attributes="0"/>
-                          <Component id="btnCompDesignandProgLang" alignment="0" pref="388" max="32767" attributes="0"/>
+                          <Component id="btnCompDesignandProgLang" alignment="0" pref="409" max="32767" attributes="0"/>
                           <Component id="btnOS" alignment="0" max="32767" attributes="0"/>
                       </Group>
                       <EmptySpace max="-2" attributes="0"/>
@@ -994,13 +994,18 @@
       <Layout>
         <DimensionLayout dim="0">
           <Group type="103" groupAlignment="0" attributes="0">
-              <Group type="102" alignment="1" attributes="0">
+              <Group type="102" attributes="0">
                   <EmptySpace max="-2" attributes="0"/>
-                  <Group type="103" groupAlignment="1" attributes="0">
-                      <Component id="btnReturn" max="32767" attributes="0"/>
-                      <Component id="lblCourseInfo" pref="266" max="32767" attributes="0"/>
+                  <Group type="103" groupAlignment="0" attributes="0">
+                      <Group type="102" alignment="1" attributes="0">
+                          <EmptySpace min="0" pref="6" max="32767" attributes="0"/>
+                          <Component id="lblCourseInfo" min="-2" pref="274" max="-2" attributes="0"/>
+                      </Group>
+                      <Group type="102" alignment="1" attributes="0">
+                          <Component id="btnReturn" max="32767" attributes="0"/>
+                          <EmptySpace max="-2" attributes="0"/>
+                      </Group>
                   </Group>
-                  <EmptySpace max="-2" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
