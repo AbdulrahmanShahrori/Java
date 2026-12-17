@@ -30,51 +30,77 @@ public class FrmMainPage extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
+        btnCourseRegistration = new javax.swing.JButton();
+        btnFAQ = new javax.swing.JButton();
+        btnCourseCatalogue = new javax.swing.JButton();
+        btnContact = new javax.swing.JButton();
         jButton1 = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Home");
         setBackground(new java.awt.Color(204, 255, 204));
         setResizable(false);
 
-        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/edu/zuj/studentregistrationportal/Registration Icon.png"))); // NOI18N
-        jButton2.setText("Course Registration");
-        jButton2.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
-        jButton2.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        btnCourseRegistration.setIcon(new javax.swing.ImageIcon(getClass().getResource("/edu/zuj/studentregistrationportal/Registration Icon.png"))); // NOI18N
+        btnCourseRegistration.setText("Course Registration");
+        btnCourseRegistration.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        btnCourseRegistration.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        btnCourseRegistration.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCourseRegistrationActionPerformed(evt);
+            }
+        });
 
-        jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/edu/zuj/studentregistrationportal/FAQ Icon.png"))); // NOI18N
-        jButton3.setText("FAQ");
-        jButton3.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
-        jButton3.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        btnFAQ.setIcon(new javax.swing.ImageIcon(getClass().getResource("/edu/zuj/studentregistrationportal/FAQ Icon.png"))); // NOI18N
+        btnFAQ.setText("FAQ");
+        btnFAQ.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        btnFAQ.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
 
-        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/edu/zuj/studentregistrationportal/Course Catalogue Iconpng.png"))); // NOI18N
-        jButton1.setText("Course Catalogue");
+        btnCourseCatalogue.setIcon(new javax.swing.ImageIcon(getClass().getResource("/edu/zuj/studentregistrationportal/Course Catalogue Iconpng.png"))); // NOI18N
+        btnCourseCatalogue.setText("Course Catalogue");
+        btnCourseCatalogue.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        btnCourseCatalogue.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        btnCourseCatalogue.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCourseCatalogueActionPerformed(evt);
+            }
+        });
+
+        btnContact.setIcon(new javax.swing.ImageIcon(getClass().getResource("/edu/zuj/studentregistrationportal/Contact Icon.png"))); // NOI18N
+        btnContact.setText("Contact Academic Advisor");
+        btnContact.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        btnContact.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+
+        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/edu/zuj/studentregistrationportal/Exit Iocn.png"))); // NOI18N
+        jButton1.setText("Exit");
         jButton1.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         jButton1.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
-
-        jButton4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/edu/zuj/studentregistrationportal/Contact Icon.png"))); // NOI18N
-        jButton4.setText("Contact Academic Advisor");
-        jButton4.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
-        jButton4.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jButton2)
-                        .addGap(18, 18, 18)
-                        .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 174, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addContainerGap()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(btnCourseRegistration)
+                                .addGap(18, 18, 18)
+                                .addComponent(btnFAQ, javax.swing.GroupLayout.PREFERRED_SIZE, 174, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(btnCourseCatalogue, javax.swing.GroupLayout.PREFERRED_SIZE, 174, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(btnContact, javax.swing.GroupLayout.PREFERRED_SIZE, 174, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 174, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 174, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(102, 102, 102)
+                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 174, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -82,18 +108,38 @@ public class FrmMainPage extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnCourseRegistration, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnFAQ, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, 150, Short.MAX_VALUE)
-                    .addComponent(jButton4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(btnCourseCatalogue, javax.swing.GroupLayout.DEFAULT_SIZE, 150, Short.MAX_VALUE)
+                    .addComponent(btnContact, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, 135, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         pack();
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnCourseCatalogueActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCourseCatalogueActionPerformed
+        
+        new FrmCourseCatalogue().setVisible(true);
+        
+        this.dispose();
+    }//GEN-LAST:event_btnCourseCatalogueActionPerformed
+
+    private void btnCourseRegistrationActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCourseRegistrationActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnCourseRegistrationActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        
+        new FrmWelcome().setVisible(true);
+        
+        this.dispose();
+    }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -131,9 +177,10 @@ public class FrmMainPage extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnContact;
+    private javax.swing.JButton btnCourseCatalogue;
+    private javax.swing.JButton btnCourseRegistration;
+    private javax.swing.JButton btnFAQ;
     private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
     // End of variables declaration//GEN-END:variables
 }

@@ -6,6 +6,7 @@ package edu.zuj.studentregistrationportal;
 
 import java.awt.Color;
 import javax.swing.BorderFactory;
+import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 
 /**
@@ -86,6 +87,7 @@ public class FrmStudentRegistration extends javax.swing.JFrame {
         btnEnroll = new javax.swing.JButton();
         lblMsg = new javax.swing.JLabel();
         btnMainPage = new javax.swing.JButton();
+        btnExit = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Student Enrollment Form");
@@ -424,6 +426,13 @@ public class FrmStudentRegistration extends javax.swing.JFrame {
         btnMainPage.setOpaque(true);
         btnMainPage.addActionListener(this::btnMainPageActionPerformed);
 
+        btnExit.setBackground(new java.awt.Color(0, 153, 51));
+        btnExit.setForeground(new java.awt.Color(0, 0, 0));
+        btnExit.setText("Exit");
+        btnExit.setContentAreaFilled(false);
+        btnExit.setOpaque(true);
+        btnExit.addActionListener(this::btnExitActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -437,11 +446,13 @@ public class FrmStudentRegistration extends javax.swing.JFrame {
                     .addComponent(lblMsg, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
             .addGroup(layout.createSequentialGroup()
-                .addGap(142, 142, 142)
+                .addGap(54, 54, 54)
                 .addComponent(btnEnroll, javax.swing.GroupLayout.PREFERRED_SIZE, 204, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGap(81, 81, 81)
                 .addComponent(btnMainPage, javax.swing.GroupLayout.PREFERRED_SIZE, 204, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(142, 142, 142))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnExit, javax.swing.GroupLayout.PREFERRED_SIZE, 204, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(55, 55, 55))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -454,11 +465,12 @@ public class FrmStudentRegistration extends javax.swing.JFrame {
                 .addComponent(pnlUniversityInfo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(lblMsg, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 12, Short.MAX_VALUE)
+                .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnMainPage)
                     .addComponent(btnEnroll)
-                    .addComponent(btnMainPage))
-                .addContainerGap())
+                    .addComponent(btnExit))
+                .addGap(0, 12, Short.MAX_VALUE))
         );
 
         pack();
@@ -603,6 +615,33 @@ public class FrmStudentRegistration extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnMainPageActionPerformed
 
+    private void btnExitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExitActionPerformed
+        
+        int choice = JOptionPane.showConfirmDialog(null, "Are you sure you want to terminate the registratoin process?");
+        
+        switch(choice)
+        {
+            case(0): //Yes
+            {
+                new FrmWelcome().setVisible(true);
+                
+                this.dispose();
+                
+                break;
+            }
+            
+            case(1): //No
+            {
+                break;
+            }
+            
+            case(2): //Cancel
+            {
+                break;
+            }
+        }
+    }//GEN-LAST:event_btnExitActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -630,6 +669,7 @@ public class FrmStudentRegistration extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnEnroll;
+    private javax.swing.JButton btnExit;
     private javax.swing.JButton btnMainPage;
     private javax.swing.JComboBox<String> cmbBirthDay;
     private javax.swing.JComboBox<String> cmbBirthMonth;
