@@ -4,6 +4,17 @@
  */
 package edu.zuj.vp.exersices;
 
+import java.io.File;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import javax.swing.JFileChooser;
+import javax.swing.JOptionPane;
+import javax.swing.filechooser.FileNameExtensionFilter;
+import java.io.IOException;
+import javax.swing.text.AttributeSet;
+import javax.swing.text.SimpleAttributeSet;
+import javax.swing.text.StyleConstants;
+
 /**
  *
  * @author User
@@ -28,212 +39,257 @@ public class FrmExercise11 extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jScrollPane1 = new javax.swing.JScrollPane();
-        jTextArea1 = new javax.swing.JTextArea();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        txpMain = new javax.swing.JTextPane();
         jMenuBar1 = new javax.swing.JMenuBar();
-        jMenu1 = new javax.swing.JMenu();
-        jMenuItem1 = new javax.swing.JMenuItem();
-        jMenuItem2 = new javax.swing.JMenuItem();
-        jMenuItem3 = new javax.swing.JMenuItem();
-        jMenuItem4 = new javax.swing.JMenuItem();
-        jMenu4 = new javax.swing.JMenu();
-        jMenuItem6 = new javax.swing.JMenuItem();
-        jMenuItem5 = new javax.swing.JMenuItem();
-        jMenuItem7 = new javax.swing.JMenuItem();
-        jSeparator1 = new javax.swing.JPopupMenu.Separator();
-        jMenuItem8 = new javax.swing.JMenuItem();
-        jMenuItem9 = new javax.swing.JMenuItem();
-        jSeparator2 = new javax.swing.JPopupMenu.Separator();
-        jMenuItem10 = new javax.swing.JMenuItem();
-        jMenuItem11 = new javax.swing.JMenuItem();
-        jMenuItem12 = new javax.swing.JMenuItem();
-        jMenu2 = new javax.swing.JMenu();
-        jMenuItem13 = new javax.swing.JMenuItem();
-        jSeparator3 = new javax.swing.JPopupMenu.Separator();
-        jMenuItem14 = new javax.swing.JMenuItem();
-        jMenuItem15 = new javax.swing.JMenuItem();
-        jMenuItem16 = new javax.swing.JMenuItem();
-        jMenuItem17 = new javax.swing.JMenuItem();
-        jSeparator4 = new javax.swing.JPopupMenu.Separator();
-        jMenuItem18 = new javax.swing.JMenuItem();
-        jMenuItem19 = new javax.swing.JMenuItem();
-        jSeparator5 = new javax.swing.JPopupMenu.Separator();
-        jMenuItem20 = new javax.swing.JMenuItem();
-        jMenuItem21 = new javax.swing.JMenuItem();
-        jMenuItem22 = new javax.swing.JMenuItem();
-        jMenuItem23 = new javax.swing.JMenuItem();
-        jMenuItem24 = new javax.swing.JMenuItem();
-        jSeparator6 = new javax.swing.JPopupMenu.Separator();
-        jMenuItem25 = new javax.swing.JMenuItem();
-        jMenuItem26 = new javax.swing.JMenuItem();
-        jSeparator7 = new javax.swing.JPopupMenu.Separator();
-        jMenuItem27 = new javax.swing.JMenuItem();
-        jMenu3 = new javax.swing.JMenu();
-        jMenu5 = new javax.swing.JMenu();
-        jMenuItem28 = new javax.swing.JMenuItem();
-        jMenuItem29 = new javax.swing.JMenuItem();
-        jMenuItem30 = new javax.swing.JMenuItem();
-        jCheckBoxMenuItem1 = new javax.swing.JCheckBoxMenuItem();
-        jCheckBoxMenuItem2 = new javax.swing.JCheckBoxMenuItem();
-        jMenuItem31 = new javax.swing.JMenuItem();
+        mnuFile = new javax.swing.JMenu();
+        mniNewtab = new javax.swing.JMenuItem();
+        mniNewwin = new javax.swing.JMenuItem();
+        mniOpen = new javax.swing.JMenuItem();
+        mnuRecent = new javax.swing.JMenu();
+        mniSave = new javax.swing.JMenuItem();
+        mniSaveAs = new javax.swing.JMenuItem();
+        mniSaveAll = new javax.swing.JMenuItem();
+        spr1 = new javax.swing.JPopupMenu.Separator();
+        mniPrint = new javax.swing.JMenuItem();
+        spr2 = new javax.swing.JPopupMenu.Separator();
+        mniClosetab = new javax.swing.JMenuItem();
+        mniClosewindow = new javax.swing.JMenuItem();
+        mniExit = new javax.swing.JMenuItem();
+        mnuEdit = new javax.swing.JMenu();
+        mniUndo = new javax.swing.JMenuItem();
+        spr3 = new javax.swing.JPopupMenu.Separator();
+        mniCut = new javax.swing.JMenuItem();
+        mniCopy = new javax.swing.JMenuItem();
+        mniPaste = new javax.swing.JMenuItem();
+        mniDelete = new javax.swing.JMenuItem();
+        spr4 = new javax.swing.JPopupMenu.Separator();
+        mniFind = new javax.swing.JMenuItem();
+        mniFindNext = new javax.swing.JMenuItem();
+        mniFindPrev = new javax.swing.JMenuItem();
+        mniReplace = new javax.swing.JMenuItem();
+        mniGoto = new javax.swing.JMenuItem();
+        spr5 = new javax.swing.JPopupMenu.Separator();
+        mniSelectall = new javax.swing.JMenuItem();
+        mniTimeandDate = new javax.swing.JMenuItem();
+        mnuView = new javax.swing.JMenu();
+        mnuZoom = new javax.swing.JMenu();
+        mniZoomin = new javax.swing.JMenuItem();
+        mniZoomout = new javax.swing.JMenuItem();
+        mniResetZoom = new javax.swing.JMenuItem();
+        mnuFormat = new javax.swing.JMenu();
+        mnuFont = new javax.swing.JMenu();
+        mniArial = new javax.swing.JMenuItem();
+        mniCalibri = new javax.swing.JMenuItem();
+        mniAndalus = new javax.swing.JMenuItem();
+        mniSegoeUI = new javax.swing.JMenuItem();
+        mnuFontSytle = new javax.swing.JMenu();
+        chkBold = new javax.swing.JCheckBoxMenuItem();
+        chkItalic = new javax.swing.JCheckBoxMenuItem();
+        chkUnderlined = new javax.swing.JCheckBoxMenuItem();
+        mnuFontSize = new javax.swing.JMenu();
+        mni12px = new javax.swing.JMenuItem();
+        mni14px = new javax.swing.JMenuItem();
+        mni16px = new javax.swing.JMenuItem();
+        mni18px = new javax.swing.JMenuItem();
+        mni20px = new javax.swing.JMenuItem();
+        mni22px = new javax.swing.JMenuItem();
+        mni24px = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Notepad from wish.com");
 
-        jScrollPane1.setViewportView(jTextArea1);
+        jScrollPane2.setViewportView(txpMain);
 
-        jMenu1.setText("File");
+        mnuFile.setText("File");
 
-        jMenuItem1.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_N, java.awt.event.InputEvent.CTRL_DOWN_MASK));
-        jMenuItem1.setText("New tab");
-        jMenu1.add(jMenuItem1);
+        mniNewtab.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_N, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniNewtab.setText("New tab");
+        mnuFile.add(mniNewtab);
 
-        jMenuItem2.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_N, java.awt.event.InputEvent.SHIFT_DOWN_MASK | java.awt.event.InputEvent.CTRL_DOWN_MASK));
-        jMenuItem2.setText("New Window");
-        jMenu1.add(jMenuItem2);
+        mniNewwin.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_N, java.awt.event.InputEvent.SHIFT_DOWN_MASK | java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniNewwin.setText("New Window");
+        mnuFile.add(mniNewwin);
 
-        jMenuItem3.setText("New Markdown tab");
-        jMenu1.add(jMenuItem3);
+        mniOpen.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_O, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniOpen.setText("Open");
+        mniOpen.addActionListener(this::mniOpenActionPerformed);
+        mnuFile.add(mniOpen);
 
-        jMenuItem4.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_O, java.awt.event.InputEvent.CTRL_DOWN_MASK));
-        jMenuItem4.setText("Open");
-        jMenu1.add(jMenuItem4);
+        mnuRecent.setText("Recent");
+        mnuFile.add(mnuRecent);
 
-        jMenu4.setText("Recent");
-        jMenu1.add(jMenu4);
+        mniSave.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_S, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniSave.setText("Save");
+        mniSave.addActionListener(this::mniSaveActionPerformed);
+        mnuFile.add(mniSave);
 
-        jMenuItem6.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_S, java.awt.event.InputEvent.CTRL_DOWN_MASK));
-        jMenuItem6.setText("Save");
-        jMenu1.add(jMenuItem6);
+        mniSaveAs.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_S, java.awt.event.InputEvent.SHIFT_DOWN_MASK | java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniSaveAs.setText("Save as");
+        mnuFile.add(mniSaveAs);
 
-        jMenuItem5.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_S, java.awt.event.InputEvent.SHIFT_DOWN_MASK | java.awt.event.InputEvent.CTRL_DOWN_MASK));
-        jMenuItem5.setText("Save as");
-        jMenu1.add(jMenuItem5);
+        mniSaveAll.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_S, java.awt.event.InputEvent.ALT_DOWN_MASK | java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniSaveAll.setText("Save all");
+        mnuFile.add(mniSaveAll);
+        mnuFile.add(spr1);
 
-        jMenuItem7.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_S, java.awt.event.InputEvent.ALT_DOWN_MASK | java.awt.event.InputEvent.CTRL_DOWN_MASK));
-        jMenuItem7.setText("Save all");
-        jMenu1.add(jMenuItem7);
-        jMenu1.add(jSeparator1);
+        mniPrint.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_P, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniPrint.setText("Print");
+        mnuFile.add(mniPrint);
+        mnuFile.add(spr2);
 
-        jMenuItem8.setText("Page Setup");
-        jMenu1.add(jMenuItem8);
+        mniClosetab.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_W, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniClosetab.setText("Close tab");
+        mnuFile.add(mniClosetab);
 
-        jMenuItem9.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_P, java.awt.event.InputEvent.CTRL_DOWN_MASK));
-        jMenuItem9.setText("Print");
-        jMenu1.add(jMenuItem9);
-        jMenu1.add(jSeparator2);
+        mniClosewindow.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_W, java.awt.event.InputEvent.SHIFT_DOWN_MASK | java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniClosewindow.setText("Close Window");
+        mnuFile.add(mniClosewindow);
 
-        jMenuItem10.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_W, java.awt.event.InputEvent.CTRL_DOWN_MASK));
-        jMenuItem10.setText("Close tab");
-        jMenu1.add(jMenuItem10);
+        mniExit.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_F4, java.awt.event.InputEvent.ALT_DOWN_MASK));
+        mniExit.setText("Exit");
+        mniExit.addActionListener(this::mniExitActionPerformed);
+        mnuFile.add(mniExit);
 
-        jMenuItem11.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_W, java.awt.event.InputEvent.SHIFT_DOWN_MASK | java.awt.event.InputEvent.CTRL_DOWN_MASK));
-        jMenuItem11.setText("Close Window");
-        jMenu1.add(jMenuItem11);
+        jMenuBar1.add(mnuFile);
 
-        jMenuItem12.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_F4, java.awt.event.InputEvent.ALT_DOWN_MASK));
-        jMenuItem12.setText("Exit");
-        jMenu1.add(jMenuItem12);
+        mnuEdit.setText("Edit");
 
-        jMenuBar1.add(jMenu1);
+        mniUndo.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_Z, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniUndo.setText("Undo");
+        mnuEdit.add(mniUndo);
+        mnuEdit.add(spr3);
 
-        jMenu2.setText("Edit");
+        mniCut.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_X, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniCut.setText("Cut");
+        mnuEdit.add(mniCut);
 
-        jMenuItem13.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_Z, java.awt.event.InputEvent.CTRL_DOWN_MASK));
-        jMenuItem13.setText("Undo");
-        jMenu2.add(jMenuItem13);
-        jMenu2.add(jSeparator3);
+        mniCopy.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_C, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniCopy.setText("Copy");
+        mnuEdit.add(mniCopy);
 
-        jMenuItem14.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_X, java.awt.event.InputEvent.CTRL_DOWN_MASK));
-        jMenuItem14.setText("Cut");
-        jMenu2.add(jMenuItem14);
+        mniPaste.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_V, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniPaste.setText("Paste");
+        mnuEdit.add(mniPaste);
 
-        jMenuItem15.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_C, java.awt.event.InputEvent.CTRL_DOWN_MASK));
-        jMenuItem15.setText("Copy");
-        jMenu2.add(jMenuItem15);
+        mniDelete.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_DELETE, 0));
+        mniDelete.setText("Delete");
+        mnuEdit.add(mniDelete);
+        mnuEdit.add(spr4);
 
-        jMenuItem16.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_V, java.awt.event.InputEvent.CTRL_DOWN_MASK));
-        jMenuItem16.setText("Paste");
-        jMenu2.add(jMenuItem16);
+        mniFind.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_F, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniFind.setText("Find");
+        mnuEdit.add(mniFind);
 
-        jMenuItem17.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_DELETE, 0));
-        jMenuItem17.setText("Delete");
-        jMenu2.add(jMenuItem17);
-        jMenu2.add(jSeparator4);
+        mniFindNext.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_F3, 0));
+        mniFindNext.setText("Find next");
+        mnuEdit.add(mniFindNext);
 
-        jMenuItem18.setText("Clear formatting");
-        jMenu2.add(jMenuItem18);
+        mniFindPrev.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_F3, java.awt.event.InputEvent.SHIFT_DOWN_MASK));
+        mniFindPrev.setText("Find previous");
+        mnuEdit.add(mniFindPrev);
 
-        jMenuItem19.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_E, java.awt.event.InputEvent.CTRL_DOWN_MASK));
-        jMenuItem19.setText("Search with Bing");
-        jMenu2.add(jMenuItem19);
-        jMenu2.add(jSeparator5);
+        mniReplace.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_H, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniReplace.setText("Replace");
+        mnuEdit.add(mniReplace);
 
-        jMenuItem20.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_F, java.awt.event.InputEvent.CTRL_DOWN_MASK));
-        jMenuItem20.setText("Find");
-        jMenu2.add(jMenuItem20);
+        mniGoto.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_G, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniGoto.setText("Go to");
+        mnuEdit.add(mniGoto);
+        mnuEdit.add(spr5);
 
-        jMenuItem21.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_F3, 0));
-        jMenuItem21.setText("Find next");
-        jMenu2.add(jMenuItem21);
+        mniSelectall.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_A, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniSelectall.setText("Select all");
+        mnuEdit.add(mniSelectall);
 
-        jMenuItem22.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_F3, java.awt.event.InputEvent.SHIFT_DOWN_MASK));
-        jMenuItem22.setText("Find previous");
-        jMenu2.add(jMenuItem22);
+        mniTimeandDate.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_F5, 0));
+        mniTimeandDate.setText("Time/Date");
+        mnuEdit.add(mniTimeandDate);
 
-        jMenuItem23.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_H, java.awt.event.InputEvent.CTRL_DOWN_MASK));
-        jMenuItem23.setText("Replace");
-        jMenu2.add(jMenuItem23);
+        jMenuBar1.add(mnuEdit);
 
-        jMenuItem24.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_G, java.awt.event.InputEvent.CTRL_DOWN_MASK));
-        jMenuItem24.setText("Go to");
-        jMenu2.add(jMenuItem24);
-        jMenu2.add(jSeparator6);
+        mnuView.setText("View");
 
-        jMenuItem25.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_A, java.awt.event.InputEvent.CTRL_DOWN_MASK));
-        jMenuItem25.setText("Select all");
-        jMenu2.add(jMenuItem25);
+        mnuZoom.setText("Zoom");
 
-        jMenuItem26.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_F5, 0));
-        jMenuItem26.setText("Time/Date");
-        jMenu2.add(jMenuItem26);
-        jMenu2.add(jSeparator7);
+        mniZoomin.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_ADD, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniZoomin.setText("Zoom in");
+        mnuZoom.add(mniZoomin);
 
-        jMenuItem27.setText("Font");
-        jMenu2.add(jMenuItem27);
+        mniZoomout.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_MINUS, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniZoomout.setText("Zoom out");
+        mnuZoom.add(mniZoomout);
 
-        jMenuBar1.add(jMenu2);
+        mniResetZoom.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_0, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniResetZoom.setText("Reset Zoom");
+        mnuZoom.add(mniResetZoom);
 
-        jMenu3.setText("View");
+        mnuView.add(mnuZoom);
 
-        jMenu5.setText("Zoom");
+        jMenuBar1.add(mnuView);
 
-        jMenuItem28.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_ADD, java.awt.event.InputEvent.CTRL_DOWN_MASK));
-        jMenuItem28.setText("Zoom in");
-        jMenu5.add(jMenuItem28);
+        mnuFormat.setText("Format");
 
-        jMenuItem29.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_MINUS, java.awt.event.InputEvent.CTRL_DOWN_MASK));
-        jMenuItem29.setText("Zoom out");
-        jMenu5.add(jMenuItem29);
+        mnuFont.setText("Font");
 
-        jMenuItem30.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_0, java.awt.event.InputEvent.CTRL_DOWN_MASK));
-        jMenuItem30.setText("Reset Zoom");
-        jMenu5.add(jMenuItem30);
+        mniArial.setText("Arial");
+        mniArial.addActionListener(this::mniArialActionPerformed);
+        mnuFont.add(mniArial);
 
-        jMenu3.add(jMenu5);
+        mniCalibri.setText("Calibri");
+        mniCalibri.addActionListener(this::mniCalibriActionPerformed);
+        mnuFont.add(mniCalibri);
 
-        jCheckBoxMenuItem1.setSelected(true);
-        jCheckBoxMenuItem1.setText("Status bar");
-        jMenu3.add(jCheckBoxMenuItem1);
+        mniAndalus.setText("Andalus");
+        mniAndalus.addActionListener(this::mniAndalusActionPerformed);
+        mnuFont.add(mniAndalus);
 
-        jCheckBoxMenuItem2.setSelected(true);
-        jCheckBoxMenuItem2.setText("Word wrap");
-        jMenu3.add(jCheckBoxMenuItem2);
+        mniSegoeUI.setText("Segoe UI");
+        mniSegoeUI.addActionListener(this::mniSegoeUIActionPerformed);
+        mnuFont.add(mniSegoeUI);
 
-        jMenuItem31.setText("Markdown");
-        jMenu3.add(jMenuItem31);
+        mnuFormat.add(mnuFont);
 
-        jMenuBar1.add(jMenu3);
+        mnuFontSytle.setText("Font style");
+
+        chkBold.setText("Bold");
+        chkBold.addActionListener(this::chkBoldActionPerformed);
+        mnuFontSytle.add(chkBold);
+
+        chkItalic.setText("Italic");
+        mnuFontSytle.add(chkItalic);
+
+        chkUnderlined.setText("Underlined");
+        mnuFontSytle.add(chkUnderlined);
+
+        mnuFormat.add(mnuFontSytle);
+
+        mnuFontSize.setText("Font size");
+
+        mni12px.setText("12");
+        mnuFontSize.add(mni12px);
+
+        mni14px.setText("14");
+        mnuFontSize.add(mni14px);
+
+        mni16px.setText("16");
+        mnuFontSize.add(mni16px);
+
+        mni18px.setText("18");
+        mnuFontSize.add(mni18px);
+
+        mni20px.setText("20");
+        mnuFontSize.add(mni20px);
+
+        mni22px.setText("22");
+        mnuFontSize.add(mni22px);
+
+        mni24px.setText("24");
+        mnuFontSize.add(mni24px);
+
+        mnuFormat.add(mnuFontSize);
+
+        jMenuBar1.add(mnuFormat);
 
         setJMenuBar(jMenuBar1);
 
@@ -241,16 +297,199 @@ public class FrmExercise11 extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 591, Short.MAX_VALUE)
+            .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 591, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 464, Short.MAX_VALUE)
+            .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 464, Short.MAX_VALUE)
         );
 
         pack();
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
+
+    void saveFile() //Save operation method
+    {                
+        FileNameExtensionFilter filter = new FileNameExtensionFilter("Text Files (.txt)", "txt");
+        
+        JFileChooser chooser = new JFileChooser();
+        
+        chooser.setFileFilter(filter);
+        
+        chooser.setAcceptAllFileFilterUsed(false);
+        
+        int option = chooser.showSaveDialog(this);
+        
+        if(option == JFileChooser.APPROVE_OPTION)
+        {
+            File file = chooser.getSelectedFile();
+            
+            if(!file.getName().endsWith(".txt"));
+            {
+                file = new File(file.getParentFile(), file.getName() + ".txt");
+            }
+            
+            try{
+                String text = txpMain.getText();
+                
+                Files.write(file.toPath(), text.getBytes(StandardCharsets.UTF_8));
+            }
+            
+            catch(IOException e)
+            {
+                e.printStackTrace();
+            }
+        }
+    }
+    
+    private void mniOpenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniOpenActionPerformed
+        //Open file
+        
+        FileNameExtensionFilter filter = new FileNameExtensionFilter("Text Files (*.txt)", "txt");
+        
+        JFileChooser chooser = new JFileChooser();
+        
+        chooser.setFileFilter(filter);
+        
+        chooser.setAcceptAllFileFilterUsed(false);
+        
+        int option = chooser.showOpenDialog(this);
+        
+        if(option == JFileChooser.APPROVE_OPTION)
+        {
+            File file = chooser.getSelectedFile();
+            
+            try{
+                byte[] bytes = Files.readAllBytes(file.toPath());
+                
+                String content = new String(bytes, StandardCharsets.UTF_8);
+                
+                txpMain.setText(content);
+            }
+            
+            catch(Exception e)
+            {
+                e.printStackTrace();
+            }
+        }
+    }//GEN-LAST:event_mniOpenActionPerformed
+
+    private void mniSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniSaveActionPerformed
+        saveFile();
+    }//GEN-LAST:event_mniSaveActionPerformed
+
+    private void mniExitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniExitActionPerformed
+        
+        int option = JOptionPane.showConfirmDialog(null, "Do you want to save the file?");
+        
+        switch(option)
+        {
+            case 0://yes
+            {
+                saveFile();
+                
+                break;
+            }
+            
+            case 1://no
+            {
+                System.exit(0);
+                
+                break;
+            }
+        }
+    }//GEN-LAST:event_mniExitActionPerformed
+
+    private void mniAndalusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniAndalusActionPerformed
+        
+        SimpleAttributeSet attrs = new SimpleAttributeSet();
+        
+        StyleConstants.setFontFamily(attrs, "Andalus");
+        
+        int start = txpMain.getSelectionStart();
+        
+        int end = txpMain.getSelectionEnd();
+        
+        txpMain.getStyledDocument().setCharacterAttributes(start, end - start, attrs, false);
+    }//GEN-LAST:event_mniAndalusActionPerformed
+
+    private void mniArialActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniArialActionPerformed
+        
+        SimpleAttributeSet attrs = new SimpleAttributeSet();
+        
+        StyleConstants.setFontFamily(attrs, "Arial");
+        
+        int start = txpMain.getSelectionStart();
+        
+        int end = txpMain.getSelectionEnd();
+        
+        txpMain.getStyledDocument().setCharacterAttributes(start, end - start, attrs, false);
+    }//GEN-LAST:event_mniArialActionPerformed
+
+    private void mniCalibriActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniCalibriActionPerformed
+        
+        SimpleAttributeSet attrs = new SimpleAttributeSet();
+        
+        StyleConstants.setFontFamily(attrs, "Calibri");
+        
+        int start = txpMain.getSelectionStart();
+        
+        int end = txpMain.getSelectionEnd();
+        
+        txpMain.getStyledDocument().setCharacterAttributes(start, end - start, attrs, false);
+    }//GEN-LAST:event_mniCalibriActionPerformed
+
+    private void mniSegoeUIActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniSegoeUIActionPerformed
+        
+        SimpleAttributeSet attrs = new SimpleAttributeSet();
+        
+        StyleConstants.setFontFamily(attrs, "Segoe UI");
+        
+        int start = txpMain.getSelectionStart();
+        
+        int end = txpMain.getSelectionEnd();
+        
+        txpMain.getStyledDocument().setCharacterAttributes(start, end - start, attrs, false);
+    }//GEN-LAST:event_mniSegoeUIActionPerformed
+
+    private void chkBoldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkBoldActionPerformed
+                      
+        txpMain.addCaretListener(e  -> {
+            
+            int start = txpMain.getSelectionStart();
+        
+            int end = txpMain.getSelectionEnd();
+            
+            AttributeSet attrs;
+            
+            if(start == end)
+            {
+                attrs = txpMain.getInputAttributes();
+            }
+            
+            else
+            {
+                attrs = txpMain.getStyledDocument().getCharacterElement(start).getAttributes();
+            }
+            
+            chkBold.setSelected(StyleConstants.isBold(attrs));
+        });
+        
+        chkBold.addActionListener(e -> {
+            
+           int start = txpMain.getSelectionStart(); 
+           
+           int end = txpMain.getSelectionEnd();
+           
+           if(start == end) return;
+           
+           SimpleAttributeSet attrs = new SimpleAttributeSet();
+           
+           StyleConstants.setBold(attrs, chkBold.isSelected());
+           
+           txpMain.getStyledDocument().setCharacterAttributes(start, end - start, attrs, false);
+        });
+    }//GEN-LAST:event_chkBoldActionPerformed
 
     /**
      * @param args the command line arguments
@@ -278,53 +517,61 @@ public class FrmExercise11 extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JCheckBoxMenuItem jCheckBoxMenuItem1;
-    private javax.swing.JCheckBoxMenuItem jCheckBoxMenuItem2;
-    private javax.swing.JMenu jMenu1;
-    private javax.swing.JMenu jMenu2;
-    private javax.swing.JMenu jMenu3;
-    private javax.swing.JMenu jMenu4;
-    private javax.swing.JMenu jMenu5;
+    private javax.swing.JCheckBoxMenuItem chkBold;
+    private javax.swing.JCheckBoxMenuItem chkItalic;
+    private javax.swing.JCheckBoxMenuItem chkUnderlined;
     private javax.swing.JMenuBar jMenuBar1;
-    private javax.swing.JMenuItem jMenuItem1;
-    private javax.swing.JMenuItem jMenuItem10;
-    private javax.swing.JMenuItem jMenuItem11;
-    private javax.swing.JMenuItem jMenuItem12;
-    private javax.swing.JMenuItem jMenuItem13;
-    private javax.swing.JMenuItem jMenuItem14;
-    private javax.swing.JMenuItem jMenuItem15;
-    private javax.swing.JMenuItem jMenuItem16;
-    private javax.swing.JMenuItem jMenuItem17;
-    private javax.swing.JMenuItem jMenuItem18;
-    private javax.swing.JMenuItem jMenuItem19;
-    private javax.swing.JMenuItem jMenuItem2;
-    private javax.swing.JMenuItem jMenuItem20;
-    private javax.swing.JMenuItem jMenuItem21;
-    private javax.swing.JMenuItem jMenuItem22;
-    private javax.swing.JMenuItem jMenuItem23;
-    private javax.swing.JMenuItem jMenuItem24;
-    private javax.swing.JMenuItem jMenuItem25;
-    private javax.swing.JMenuItem jMenuItem26;
-    private javax.swing.JMenuItem jMenuItem27;
-    private javax.swing.JMenuItem jMenuItem28;
-    private javax.swing.JMenuItem jMenuItem29;
-    private javax.swing.JMenuItem jMenuItem3;
-    private javax.swing.JMenuItem jMenuItem30;
-    private javax.swing.JMenuItem jMenuItem31;
-    private javax.swing.JMenuItem jMenuItem4;
-    private javax.swing.JMenuItem jMenuItem5;
-    private javax.swing.JMenuItem jMenuItem6;
-    private javax.swing.JMenuItem jMenuItem7;
-    private javax.swing.JMenuItem jMenuItem8;
-    private javax.swing.JMenuItem jMenuItem9;
-    private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JPopupMenu.Separator jSeparator1;
-    private javax.swing.JPopupMenu.Separator jSeparator2;
-    private javax.swing.JPopupMenu.Separator jSeparator3;
-    private javax.swing.JPopupMenu.Separator jSeparator4;
-    private javax.swing.JPopupMenu.Separator jSeparator5;
-    private javax.swing.JPopupMenu.Separator jSeparator6;
-    private javax.swing.JPopupMenu.Separator jSeparator7;
-    private javax.swing.JTextArea jTextArea1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JMenuItem mni12px;
+    private javax.swing.JMenuItem mni14px;
+    private javax.swing.JMenuItem mni16px;
+    private javax.swing.JMenuItem mni18px;
+    private javax.swing.JMenuItem mni20px;
+    private javax.swing.JMenuItem mni22px;
+    private javax.swing.JMenuItem mni24px;
+    private javax.swing.JMenuItem mniAndalus;
+    private javax.swing.JMenuItem mniArial;
+    private javax.swing.JMenuItem mniCalibri;
+    private javax.swing.JMenuItem mniClosetab;
+    private javax.swing.JMenuItem mniClosewindow;
+    private javax.swing.JMenuItem mniCopy;
+    private javax.swing.JMenuItem mniCut;
+    private javax.swing.JMenuItem mniDelete;
+    private javax.swing.JMenuItem mniExit;
+    private javax.swing.JMenuItem mniFind;
+    private javax.swing.JMenuItem mniFindNext;
+    private javax.swing.JMenuItem mniFindPrev;
+    private javax.swing.JMenuItem mniGoto;
+    private javax.swing.JMenuItem mniNewtab;
+    private javax.swing.JMenuItem mniNewwin;
+    private javax.swing.JMenuItem mniOpen;
+    private javax.swing.JMenuItem mniPaste;
+    private javax.swing.JMenuItem mniPrint;
+    private javax.swing.JMenuItem mniReplace;
+    private javax.swing.JMenuItem mniResetZoom;
+    private javax.swing.JMenuItem mniSave;
+    private javax.swing.JMenuItem mniSaveAll;
+    private javax.swing.JMenuItem mniSaveAs;
+    private javax.swing.JMenuItem mniSegoeUI;
+    private javax.swing.JMenuItem mniSelectall;
+    private javax.swing.JMenuItem mniTimeandDate;
+    private javax.swing.JMenuItem mniUndo;
+    private javax.swing.JMenuItem mniZoomin;
+    private javax.swing.JMenuItem mniZoomout;
+    private javax.swing.JMenu mnuEdit;
+    private javax.swing.JMenu mnuFile;
+    private javax.swing.JMenu mnuFont;
+    private javax.swing.JMenu mnuFontSize;
+    private javax.swing.JMenu mnuFontSytle;
+    private javax.swing.JMenu mnuFormat;
+    private javax.swing.JMenu mnuRecent;
+    private javax.swing.JMenu mnuView;
+    private javax.swing.JMenu mnuZoom;
+    private javax.swing.JPopupMenu.Separator spr1;
+    private javax.swing.JPopupMenu.Separator spr2;
+    private javax.swing.JPopupMenu.Separator spr3;
+    private javax.swing.JPopupMenu.Separator spr4;
+    private javax.swing.JPopupMenu.Separator spr5;
+    private javax.swing.JTextPane txpMain;
     // End of variables declaration//GEN-END:variables
 }
