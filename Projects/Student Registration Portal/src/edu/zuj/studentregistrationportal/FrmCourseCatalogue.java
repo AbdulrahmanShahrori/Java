@@ -106,28 +106,40 @@ public class FrmCourseCatalogue extends javax.swing.JFrame {
         setTitle("Course Catalouge");
         setResizable(false);
 
+        tabTabs.setBackground(new java.awt.Color(0, 153, 51));
         tabTabs.setTabPlacement(javax.swing.JTabbedPane.LEFT);
         tabTabs.setToolTipText("");
+        tabTabs.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        tabTabs.setOpaque(true);
+
+        pnlUniReqComp.setBackground(new java.awt.Color(51, 153, 0));
 
         btnMilitarySciences.setText("Military Sciences");
+        btnMilitarySciences.setContentAreaFilled(false);
         btnMilitarySciences.addActionListener(this::btnMilitarySciencesActionPerformed);
 
         btnNationalEducation.setText("National Education");
+        btnNationalEducation.setContentAreaFilled(false);
         btnNationalEducation.addActionListener(this::btnNationalEducationActionPerformed);
 
         btnLifeSkills.setText("Life Skills");
+        btnLifeSkills.setContentAreaFilled(false);
         btnLifeSkills.addActionListener(this::btnLifeSkillsActionPerformed);
 
         btnCommArabic.setText("Communication and Interaction in Arabic");
+        btnCommArabic.setContentAreaFilled(false);
         btnCommArabic.addActionListener(this::btnCommArabicActionPerformed);
 
         btnEntandInno.setText("Entrepreneurship and Innovation");
+        btnEntandInno.setContentAreaFilled(false);
         btnEntandInno.addActionListener(this::btnEntandInnoActionPerformed);
 
         btnLeadership.setText("Leadership and Social Responsibility");
+        btnLeadership.setContentAreaFilled(false);
         btnLeadership.addActionListener(this::btnLeadershipActionPerformed);
 
         btnCommEng.setText("Communication and Interaction in English");
+        btnCommEng.setContentAreaFilled(false);
         btnCommEng.addActionListener(this::btnCommEngActionPerformed);
 
         javax.swing.GroupLayout pnlUniReqCompLayout = new javax.swing.GroupLayout(pnlUniReqComp);
@@ -168,31 +180,42 @@ public class FrmCourseCatalogue extends javax.swing.JFrame {
 
         tabTabs.addTab("University Requirements (Compulsory)", pnlUniReqComp);
 
+        pnlUniReqElc.setBackground(new java.awt.Color(51, 153, 0));
+
         btnIslamic.setText("Islamic Culture");
+        btnIslamic.setContentAreaFilled(false);
         btnIslamic.addActionListener(this::btnIslamicActionPerformed);
 
         btnHumanCiv.setText("Human Civilization");
+        btnHumanCiv.setContentAreaFilled(false);
         btnHumanCiv.addActionListener(this::btnHumanCivActionPerformed);
 
         btnSport.setText("Sport and Health");
+        btnSport.setContentAreaFilled(false);
         btnSport.addActionListener(this::btnSportActionPerformed);
 
         btnDigitalLiteracy.setText("Digital Literacy");
+        btnDigitalLiteracy.setContentAreaFilled(false);
         btnDigitalLiteracy.addActionListener(this::btnDigitalLiteracyActionPerformed);
 
         btnDevandEnv.setText("Development and Environment");
+        btnDevandEnv.setContentAreaFilled(false);
         btnDevandEnv.addActionListener(this::btnDevandEnvActionPerformed);
 
         btnFirstAid.setText("First Aid");
+        btnFirstAid.setContentAreaFilled(false);
         btnFirstAid.addActionListener(this::btnFirstAidActionPerformed);
 
         btnPrinciplesofPsychology.setText("Principles of Psychology");
+        btnPrinciplesofPsychology.setContentAreaFilled(false);
         btnPrinciplesofPsychology.addActionListener(this::btnPrinciplesofPsychologyActionPerformed);
 
         btnPrinciplesofGerman.setText("Priciples of German Language");
+        btnPrinciplesofGerman.setContentAreaFilled(false);
         btnPrinciplesofGerman.addActionListener(this::btnPrinciplesofGermanActionPerformed);
 
         btnLawinLife.setText("Law in Life");
+        btnLawinLife.setContentAreaFilled(false);
         btnLawinLife.addActionListener(this::btnLawinLifeActionPerformed);
 
         javax.swing.GroupLayout pnlUniReqElcLayout = new javax.swing.GroupLayout(pnlUniReqElc);
@@ -239,25 +262,34 @@ public class FrmCourseCatalogue extends javax.swing.JFrame {
 
         tabTabs.addTab("University Requirements (Elective)", pnlUniReqElc);
 
+        pnlFacReq.setBackground(new java.awt.Color(51, 153, 0));
+
         btnFundamentalIT.setText("Fundamentals of Information Technology");
+        btnFundamentalIT.setContentAreaFilled(false);
         btnFundamentalIT.addActionListener(this::btnFundamentalITActionPerformed);
 
         btnEmergingIT.setText("Emerging Topics in Information Technology");
+        btnEmergingIT.setContentAreaFilled(false);
         btnEmergingIT.addActionListener(this::btnEmergingITActionPerformed);
 
         btnDiscMath.setText("Discrete Mathematics");
+        btnDiscMath.setContentAreaFilled(false);
         btnDiscMath.addActionListener(this::btnDiscMathActionPerformed);
 
         btnCompProg.setText("Computer Programming");
+        btnCompProg.setContentAreaFilled(false);
         btnCompProg.addActionListener(this::btnCompProgActionPerformed);
 
         btnAppProg.setText("Applied Programming");
+        btnAppProg.setContentAreaFilled(false);
         btnAppProg.addActionListener(this::btnAppProgActionPerformed);
 
         TechEngforIT.setText("Technical English for IT Students");
+        TechEngforIT.setContentAreaFilled(false);
         TechEngforIT.addActionListener(this::TechEngforITActionPerformed);
 
         btnEntandProjPlan.setText("Entrepreneurship and Project Planning");
+        btnEntandProjPlan.setContentAreaFilled(false);
         btnEntandProjPlan.addActionListener(this::btnEntandProjPlanActionPerformed);
 
         javax.swing.GroupLayout pnlFacReqLayout = new javax.swing.GroupLayout(pnlFacReq);
@@ -298,49 +330,66 @@ public class FrmCourseCatalogue extends javax.swing.JFrame {
 
         tabTabs.addTab("Faculty Requirements (Compulsory)", pnlFacReq);
 
+        pnlMajorReqComp.setBackground(new java.awt.Color(51, 153, 0));
+
         btnCompTheory.setText("Computation Theory");
+        btnCompTheory.setContentAreaFilled(false);
         btnCompTheory.addActionListener(this::btnCompTheoryActionPerformed);
 
         btnSWE.setText("Software Engineering");
+        btnSWE.setContentAreaFilled(false);
         btnSWE.addActionListener(this::btnSWEActionPerformed);
 
         btnDB1.setText("Databases 1");
+        btnDB1.setContentAreaFilled(false);
         btnDB1.addActionListener(this::btnDB1ActionPerformed);
 
         btnCompNet.setText("Computer Networks");
+        btnCompNet.setContentAreaFilled(false);
         btnCompNet.addActionListener(this::btnCompNetActionPerformed);
 
         btnSysAnalysisandDes.setText("Systems Analysis and Design");
+        btnSysAnalysisandDes.setContentAreaFilled(false);
         btnSysAnalysisandDes.addActionListener(this::btnSysAnalysisandDesActionPerformed);
 
         btnDataScienceandAIProg.setText("Data Science and Artificial Intelligence Programming");
+        btnDataScienceandAIProg.setContentAreaFilled(false);
         btnDataScienceandAIProg.addActionListener(this::btnDataScienceandAIProgActionPerformed);
 
         btnDataandInfoSec.setText("Data and Information Security");
+        btnDataandInfoSec.setContentAreaFilled(false);
         btnDataandInfoSec.addActionListener(this::btnDataandInfoSecActionPerformed);
 
         btnDB2.setText("Databases 2");
+        btnDB2.setContentAreaFilled(false);
         btnDB2.addActionListener(this::btnDB2ActionPerformed);
 
         btnMoblieAppProg.setText("Mobile Application Programming");
+        btnMoblieAppProg.setContentAreaFilled(false);
         btnMoblieAppProg.addActionListener(this::btnMoblieAppProgActionPerformed);
 
         btnCloudCompandDistSys.setText("Cloud Computing and Distributed Systems");
+        btnCloudCompandDistSys.setContentAreaFilled(false);
         btnCloudCompandDistSys.addActionListener(this::btnCloudCompandDistSysActionPerformed);
 
         btnGameProg.setText("Game Programming");
+        btnGameProg.setContentAreaFilled(false);
         btnGameProg.addActionListener(this::btnGameProgActionPerformed);
 
         btnFieldTraining.setText("Field Training");
+        btnFieldTraining.setContentAreaFilled(false);
         btnFieldTraining.addActionListener(this::btnFieldTrainingActionPerformed);
 
         btnGradProj.setText("Graduation Project 1");
+        btnGradProj.setContentAreaFilled(false);
         btnGradProj.addActionListener(this::btnGradProjActionPerformed);
 
         btnGradProj2.setText("Graduation Project 2");
+        btnGradProj2.setContentAreaFilled(false);
         btnGradProj2.addActionListener(this::btnGradProj2ActionPerformed);
 
         btnProfPracCamp.setText("Professional Practices Camp");
+        btnProfPracCamp.setContentAreaFilled(false);
         btnProfPracCamp.addActionListener(this::btnProfPracCampActionPerformed);
 
         javax.swing.GroupLayout pnlMajorReqCompLayout = new javax.swing.GroupLayout(pnlMajorReqComp);
@@ -405,31 +454,42 @@ public class FrmCourseCatalogue extends javax.swing.JFrame {
 
         tabTabs.addTab("Major Requirements (Compulsory)", pnlMajorReqComp);
 
+        pnlMajorReqElc.setBackground(new java.awt.Color(51, 153, 0));
+
         btnOperationResearch.setText("Operation Research");
+        btnOperationResearch.setContentAreaFilled(false);
         btnOperationResearch.addActionListener(this::btnOperationResearchActionPerformed);
 
         btnHumanCompInter.setText("Human-Compuer Interaction");
+        btnHumanCompInter.setContentAreaFilled(false);
         btnHumanCompInter.addActionListener(this::btnHumanCompInterActionPerformed);
 
         btnImgandDigMediaProc.setText("Image and Digital Media Processing");
+        btnImgandDigMediaProc.setContentAreaFilled(false);
         btnImgandDigMediaProc.addActionListener(this::btnImgandDigMediaProcActionPerformed);
 
         btnIntelSys.setText("Intelligent Systems");
+        btnIntelSys.setContentAreaFilled(false);
         btnIntelSys.addActionListener(this::btnIntelSysActionPerformed);
 
         btnDataCommandSec.setText("Data Communication and Security");
+        btnDataCommandSec.setContentAreaFilled(false);
         btnDataCommandSec.addActionListener(this::btnDataCommandSecActionPerformed);
 
         btnEmbSys.setText("Embedded Systems");
+        btnEmbSys.setContentAreaFilled(false);
         btnEmbSys.addActionListener(this::btnEmbSysActionPerformed);
 
         btnManagmentofAdminandBusinessSys.setText("Management of Administrative and Business Systems");
+        btnManagmentofAdminandBusinessSys.setContentAreaFilled(false);
         btnManagmentofAdminandBusinessSys.addActionListener(this::btnManagmentofAdminandBusinessSysActionPerformed);
 
         btnSpecialProgLang.setText("Special Programming Language");
+        btnSpecialProgLang.setContentAreaFilled(false);
         btnSpecialProgLang.addActionListener(this::btnSpecialProgLangActionPerformed);
 
         btnAdvTopicsinCompSci.setText("Advanced Topics in Computer Science");
+        btnAdvTopicsinCompSci.setContentAreaFilled(false);
         btnAdvTopicsinCompSci.addActionListener(this::btnAdvTopicsinCompSciActionPerformed);
 
         javax.swing.GroupLayout pnlMajorReqElcLayout = new javax.swing.GroupLayout(pnlMajorReqElc);
@@ -476,10 +536,14 @@ public class FrmCourseCatalogue extends javax.swing.JFrame {
 
         tabTabs.addTab("Major Requirements (Elective)", pnlMajorReqElc);
 
+        pnlSupportiveReq.setBackground(new java.awt.Color(51, 153, 0));
+
         btnFoundationsofMath.setText("Foundations of Mathematics");
+        btnFoundationsofMath.setContentAreaFilled(false);
         btnFoundationsofMath.addActionListener(this::btnFoundationsofMathActionPerformed);
 
         btnCompMathApps.setText("Computerized Mathematical Applications");
+        btnCompMathApps.setContentAreaFilled(false);
         btnCompMathApps.addActionListener(this::btnCompMathAppsActionPerformed);
 
         javax.swing.GroupLayout pnlSupportiveReqLayout = new javax.swing.GroupLayout(pnlSupportiveReq);
@@ -505,13 +569,18 @@ public class FrmCourseCatalogue extends javax.swing.JFrame {
 
         tabTabs.addTab("Supportive Requirements (Compulsory)", pnlSupportiveReq);
 
+        pnlRemedialReq.setBackground(new java.awt.Color(51, 153, 0));
+
         btnRemedialAr.setText("Remedial Arabic Language");
+        btnRemedialAr.setContentAreaFilled(false);
         btnRemedialAr.addActionListener(this::btnRemedialArActionPerformed);
 
         btnRemedialEng.setText("Remedial English Language");
+        btnRemedialEng.setContentAreaFilled(false);
         btnRemedialEng.addActionListener(this::btnRemedialEngActionPerformed);
 
         btnRemedialComp.setText("Remedial Computer Skills");
+        btnRemedialComp.setContentAreaFilled(false);
         btnRemedialComp.addActionListener(this::btnRemedialCompActionPerformed);
 
         javax.swing.GroupLayout pnlRemedialReqLayout = new javax.swing.GroupLayout(pnlRemedialReq);
@@ -540,31 +609,42 @@ public class FrmCourseCatalogue extends javax.swing.JFrame {
 
         tabTabs.addTab("Remedial Requirements", pnlRemedialReq);
 
+        pnlMajorFamReq.setBackground(new java.awt.Color(51, 153, 0));
+
         btnDigitalLogicDesign.setText("Digital Logic Design");
+        btnDigitalLogicDesign.setContentAreaFilled(false);
         btnDigitalLogicDesign.addActionListener(this::btnDigitalLogicDesignActionPerformed);
 
         btnCompOrgandArch.setText("Computer Organization and Architecture");
+        btnCompOrgandArch.setContentAreaFilled(false);
         btnCompOrgandArch.addActionListener(this::btnCompOrgandArchActionPerformed);
 
         btnDataStruc.setText("Data Structures");
+        btnDataStruc.setContentAreaFilled(false);
         btnDataStruc.addActionListener(this::btnDataStrucActionPerformed);
 
         btnVisProg.setText("Visual Programming");
+        btnVisProg.setContentAreaFilled(false);
         btnVisProg.addActionListener(this::btnVisProgActionPerformed);
 
         btnInternetAppProg.setText("Internet Applications Programming 1");
+        btnInternetAppProg.setContentAreaFilled(false);
         btnInternetAppProg.addActionListener(this::btnInternetAppProgActionPerformed);
 
         btnInternetAppProg2.setText("Internet Applications Programming 2");
+        btnInternetAppProg2.setContentAreaFilled(false);
         btnInternetAppProg2.addActionListener(this::btnInternetAppProg2ActionPerformed);
 
         btnAlogrithms.setText("Algorithms");
+        btnAlogrithms.setContentAreaFilled(false);
         btnAlogrithms.addActionListener(this::btnAlogrithmsActionPerformed);
 
         btnCompDesignandProgLang.setText("Compiler Design and Programming Languages");
+        btnCompDesignandProgLang.setContentAreaFilled(false);
         btnCompDesignandProgLang.addActionListener(this::btnCompDesignandProgLangActionPerformed);
 
         btnOS.setText("Operating Systems");
+        btnOS.setContentAreaFilled(false);
         btnOS.addActionListener(this::btnOSActionPerformed);
 
         javax.swing.GroupLayout pnlMajorFamReqLayout = new javax.swing.GroupLayout(pnlMajorFamReq);
@@ -611,10 +691,13 @@ public class FrmCourseCatalogue extends javax.swing.JFrame {
 
         tabTabs.addTab("Major Family Requirements", pnlMajorFamReq);
 
+        pnlCourseInfo.setBackground(new java.awt.Color(204, 255, 204));
         pnlCourseInfo.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
 
+        lblCourseInfo.setBackground(new java.awt.Color(204, 255, 204));
         lblCourseInfo.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         lblCourseInfo.setVerticalAlignment(javax.swing.SwingConstants.TOP);
+        lblCourseInfo.setOpaque(true);
 
         btnReturn.setText("Return to Main Page");
         btnReturn.addActionListener(this::btnReturnActionPerformed);

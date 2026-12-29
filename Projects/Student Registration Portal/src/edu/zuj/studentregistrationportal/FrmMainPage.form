@@ -47,7 +47,7 @@
                   </Group>
                   <Group type="102" alignment="0" attributes="0">
                       <EmptySpace min="-2" pref="102" max="-2" attributes="0"/>
-                      <Component id="jButton1" min="-2" pref="174" max="-2" attributes="0"/>
+                      <Component id="btnExit" min="-2" pref="174" max="-2" attributes="0"/>
                   </Group>
               </Group>
               <EmptySpace max="32767" attributes="0"/>
@@ -68,7 +68,7 @@
                   <Component id="btnContact" max="32767" attributes="0"/>
               </Group>
               <EmptySpace type="separate" max="-2" attributes="0"/>
-              <Component id="jButton1" pref="135" max="32767" attributes="0"/>
+              <Component id="btnExit" pref="135" max="32767" attributes="0"/>
               <EmptySpace max="-2" attributes="0"/>
           </Group>
       </Group>
@@ -81,6 +81,7 @@
           <Image iconType="3" name="/edu/zuj/studentregistrationportal/Registration Icon.png"/>
         </Property>
         <Property name="text" type="java.lang.String" value="Course Registration"/>
+        <Property name="contentAreaFilled" type="boolean" value="false"/>
         <Property name="horizontalTextPosition" type="int" value="0"/>
         <Property name="verticalTextPosition" type="int" value="3"/>
       </Properties>
@@ -94,9 +95,13 @@
           <Image iconType="3" name="/edu/zuj/studentregistrationportal/FAQ Icon.png"/>
         </Property>
         <Property name="text" type="java.lang.String" value="FAQ"/>
+        <Property name="contentAreaFilled" type="boolean" value="false"/>
         <Property name="horizontalTextPosition" type="int" value="0"/>
         <Property name="verticalTextPosition" type="int" value="3"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnFAQActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="btnCourseCatalogue">
       <Properties>
@@ -104,6 +109,7 @@
           <Image iconType="3" name="/edu/zuj/studentregistrationportal/Course Catalogue Iconpng.png"/>
         </Property>
         <Property name="text" type="java.lang.String" value="Course Catalogue"/>
+        <Property name="contentAreaFilled" type="boolean" value="false"/>
         <Property name="horizontalTextPosition" type="int" value="0"/>
         <Property name="verticalTextPosition" type="int" value="3"/>
       </Properties>
@@ -117,21 +123,26 @@
           <Image iconType="3" name="/edu/zuj/studentregistrationportal/Contact Icon.png"/>
         </Property>
         <Property name="text" type="java.lang.String" value="Contact Academic Advisor"/>
+        <Property name="contentAreaFilled" type="boolean" value="false"/>
         <Property name="horizontalTextPosition" type="int" value="0"/>
         <Property name="verticalTextPosition" type="int" value="3"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnContactActionPerformed"/>
+      </Events>
     </Component>
-    <Component class="javax.swing.JButton" name="jButton1">
+    <Component class="javax.swing.JButton" name="btnExit">
       <Properties>
         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
           <Image iconType="3" name="/edu/zuj/studentregistrationportal/Exit Iocn.png"/>
         </Property>
         <Property name="text" type="java.lang.String" value="Exit"/>
+        <Property name="contentAreaFilled" type="boolean" value="false"/>
         <Property name="horizontalTextPosition" type="int" value="0"/>
         <Property name="verticalTextPosition" type="int" value="3"/>
       </Properties>
       <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButton1ActionPerformed"/>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnExitActionPerformed"/>
       </Events>
     </Component>
   </SubComponents>

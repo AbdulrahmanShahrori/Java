@@ -34,7 +34,7 @@ public class FrmMainPage extends javax.swing.JFrame {
         btnFAQ = new javax.swing.JButton();
         btnCourseCatalogue = new javax.swing.JButton();
         btnContact = new javax.swing.JButton();
-        jButton1 = new javax.swing.JButton();
+        btnExit = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Home");
@@ -43,6 +43,7 @@ public class FrmMainPage extends javax.swing.JFrame {
 
         btnCourseRegistration.setIcon(new javax.swing.ImageIcon(getClass().getResource("/edu/zuj/studentregistrationportal/Registration Icon.png"))); // NOI18N
         btnCourseRegistration.setText("Course Registration");
+        btnCourseRegistration.setContentAreaFilled(false);
         btnCourseRegistration.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         btnCourseRegistration.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
         btnCourseRegistration.addActionListener(new java.awt.event.ActionListener() {
@@ -53,11 +54,18 @@ public class FrmMainPage extends javax.swing.JFrame {
 
         btnFAQ.setIcon(new javax.swing.ImageIcon(getClass().getResource("/edu/zuj/studentregistrationportal/FAQ Icon.png"))); // NOI18N
         btnFAQ.setText("FAQ");
+        btnFAQ.setContentAreaFilled(false);
         btnFAQ.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         btnFAQ.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        btnFAQ.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnFAQActionPerformed(evt);
+            }
+        });
 
         btnCourseCatalogue.setIcon(new javax.swing.ImageIcon(getClass().getResource("/edu/zuj/studentregistrationportal/Course Catalogue Iconpng.png"))); // NOI18N
         btnCourseCatalogue.setText("Course Catalogue");
+        btnCourseCatalogue.setContentAreaFilled(false);
         btnCourseCatalogue.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         btnCourseCatalogue.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
         btnCourseCatalogue.addActionListener(new java.awt.event.ActionListener() {
@@ -68,16 +76,23 @@ public class FrmMainPage extends javax.swing.JFrame {
 
         btnContact.setIcon(new javax.swing.ImageIcon(getClass().getResource("/edu/zuj/studentregistrationportal/Contact Icon.png"))); // NOI18N
         btnContact.setText("Contact Academic Advisor");
+        btnContact.setContentAreaFilled(false);
         btnContact.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         btnContact.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
-
-        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/edu/zuj/studentregistrationportal/Exit Iocn.png"))); // NOI18N
-        jButton1.setText("Exit");
-        jButton1.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
-        jButton1.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
-        jButton1.addActionListener(new java.awt.event.ActionListener() {
+        btnContact.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton1ActionPerformed(evt);
+                btnContactActionPerformed(evt);
+            }
+        });
+
+        btnExit.setIcon(new javax.swing.ImageIcon(getClass().getResource("/edu/zuj/studentregistrationportal/Exit Iocn.png"))); // NOI18N
+        btnExit.setText("Exit");
+        btnExit.setContentAreaFilled(false);
+        btnExit.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        btnExit.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        btnExit.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnExitActionPerformed(evt);
             }
         });
 
@@ -100,7 +115,7 @@ public class FrmMainPage extends javax.swing.JFrame {
                                 .addComponent(btnContact, javax.swing.GroupLayout.PREFERRED_SIZE, 174, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(102, 102, 102)
-                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 174, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(btnExit, javax.swing.GroupLayout.PREFERRED_SIZE, 174, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -115,7 +130,7 @@ public class FrmMainPage extends javax.swing.JFrame {
                     .addComponent(btnCourseCatalogue, javax.swing.GroupLayout.DEFAULT_SIZE, 150, Short.MAX_VALUE)
                     .addComponent(btnContact, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(18, 18, 18)
-                .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, 135, Short.MAX_VALUE)
+                .addComponent(btnExit, javax.swing.GroupLayout.DEFAULT_SIZE, 135, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
@@ -134,12 +149,26 @@ public class FrmMainPage extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_btnCourseRegistrationActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void btnExitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExitActionPerformed
         
         new FrmWelcome().setVisible(true);
         
         this.dispose();
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_btnExitActionPerformed
+
+    private void btnFAQActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFAQActionPerformed
+        
+        new FrmFAQ().setVisible(true);
+        
+        this.dispose();
+    }//GEN-LAST:event_btnFAQActionPerformed
+
+    private void btnContactActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnContactActionPerformed
+        
+        new FrmAdvisorChat().setVisible(true);
+        
+        this.dispose();
+    }//GEN-LAST:event_btnContactActionPerformed
 
     /**
      * @param args the command line arguments
@@ -180,7 +209,7 @@ public class FrmMainPage extends javax.swing.JFrame {
     private javax.swing.JButton btnContact;
     private javax.swing.JButton btnCourseCatalogue;
     private javax.swing.JButton btnCourseRegistration;
+    private javax.swing.JButton btnExit;
     private javax.swing.JButton btnFAQ;
-    private javax.swing.JButton jButton1;
     // End of variables declaration//GEN-END:variables
 }

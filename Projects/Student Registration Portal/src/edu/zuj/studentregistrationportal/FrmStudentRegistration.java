@@ -479,73 +479,109 @@ public class FrmStudentRegistration extends javax.swing.JFrame {
 
     public static boolean enrolled = false;
     
-    public static int initialID = 202610000;
+    public static int initialID = 202610000;//this is the initial ID, students who will register will get their IDs starting from 202610001, then 202610002 and so on.
     
-    public static String initailEmail = initialID + "@std-zuj.edu.jo"; 
-       
-    public boolean validate(JTextField txt)
+    public static String initailEmail = initialID + "@std-zuj.edu.jo";
+    
+    public boolean validate(JTextField txt)//validation method
     {
         txt.setText(txt.getText().trim());
         
         String value = txt.getText();
         
-        int gpa = 0;
-        
-        if(!txtHighSchoolGPA.getText().isEmpty())
-        {
-            gpa = Integer.parseInt(txtHighSchoolGPA.getText());
-        }
         boolean valid = true;
         
-        if(value.isEmpty() && !txt.getName().equals("Credit Hours"))
+        //no field is allowed to be empty, except credit hours (they are required only for transfer students)
+        if(value.isEmpty() && !isCreditHours(txt))
         {
             lblMsg.setText(txt.getName() + " is required");
             
             valid = false;
         }
         
-        else if(rdTransfer.isSelected() && txt.getName().equals("Credit Hours") && txtCredit.getText().isEmpty())
+        //credit hours become required when the transfer radio button is selected
+        else if(isCreditHours(txt) && rdTransfer.isSelected() && txtCredit.getText().isEmpty())
         {
             lblMsg.setText("Please enter your credit");
             
             valid = false;
         }
         
-        if(txt.getName().equals("National ID") && !value.isEmpty() && value.length() != 10)
+        //the national ID must contain digits only, exactly 10 of them
+        if(isNationalID(txt) && !value.isEmpty())
         {
-            lblMsg.setText("National ID should be 10 digits only");
-            
-            valid = false;
-        }      
-        
-        if(txt.getName().equals("High School GPA") && gpa < 75)
-        {
-            lblMsg.setText("GPA not enough to enroll");
+            if(!isDigits(value))
+            {
+                lblMsg.setText("National ID should be digits only");
                 
-            valid = false;
+                valid = false;
+            }
+            
+            else if(value.length() != 10)
+            {
+                lblMsg.setText("National ID should be 10 digits only");
+                
+                valid = false;
+            }
         }
         
-        else if(txt.getName().equals("High School GPA") && (gpa > 100 || gpa < 1))
+        //the GPA must be a number from 1 to 100, and at least 75 to enroll
+        if(isHighSchoolGPA(txt) && !value.isEmpty())
         {
-            lblMsg.setText("GPA out of range");
-            
-            valid = false;
-        }
-        
-        if(txt.getName().equals("National ID") || txt.getName().equals("Credit Hours") || txt.getName().equals("High School GPA"))
-        {
-            for (int i = 0; i < value.length(); i++) {
+            if(!isDigits(value))
+            {
+                lblMsg.setText("High School GPA should be digits only");
                 
-                if(!Character.isDigit(value.charAt(i)))
+                valid = false;
+            }
+            
+            else
+            {
+                int gpa = Integer.parseInt(value);
+                
+                if(gpa < 1 || gpa > 100)
                 {
-                    lblMsg.setText(txt.getName() + " should be digits only");
+                    lblMsg.setText("GPA out of range");
+                    
+                    valid = false;
+                }
+                
+                else if(gpa < 75)
+                {
+                    lblMsg.setText("GPA not enough to enroll");
                     
                     valid = false;
                 }
             }
         }
         
-        if(!valid)
+        //credit hours must contain digits only
+        if(isCreditHours(txt) && !value.isEmpty() && !isDigits(value))
+        {
+            lblMsg.setText("Credit Hours should be digits only");
+            
+            valid = false;
+        }
+        
+        //personal info fields must contain letters only (spaces are allowed)
+        if(isTextField(txt) && !value.isEmpty() && !isLetters(value))
+        {
+            lblMsg.setText(txt.getName() + " is invalid, should be text");
+            
+            valid = false;
+        }
+        
+        //color the border and the message label according to the result
+        if(valid)
+        {
+            txt.setBorder(BorderFactory.createLineBorder(Color.lightGray));
+            
+            lblMsg.setForeground(Color.green);
+            
+            lblMsg.setText("Welcome to Al-Zaytoonah University, " + txtFirstName.getText() + "!");
+        }
+        
+        else
         {
             txt.requestFocus();
             
@@ -554,17 +590,79 @@ public class FrmStudentRegistration extends javax.swing.JFrame {
             lblMsg.setForeground(Color.red);
         }
         
-        else
-        {            
-            txt.setBorder(BorderFactory.createLineBorder(Color.lightGray));
-            
-            lblMsg.setForeground(Color.green);
-            
-            lblMsg.setText("Welcome to Al-Zaytoonah University, " + txtFirstName.getText() + "!");
-        }
-        
         return valid;
     }
+
+    // Helper: returns true if the given text field is the credit hours field
+    private boolean isCreditHours(JTextField txt)
+    {
+        return txt.getName().equals("Credit Hours");
+    }
+    
+    // Helper: returns true if the given text field is the national ID field
+    private boolean isNationalID(JTextField txt)
+    {
+        return txt.getName().equals("National ID");
+    }
+ 
+    // Helper: returns true if the given text field is the high school GPA field
+    private boolean isHighSchoolGPA(JTextField txt)
+    {
+        return txt.getName().equals("High School GPA");
+    }
+    
+    /*Helper: returns true if the given text field is one of the personal info
+    fields, which must contain text only*/
+    
+    private boolean isTextField(JTextField txt)
+    {
+        return txt.getName().equals("First Name") || txt.getName().equals("Second Name") || txt.getName().equals("Third Name") || txt.getName().equals("Last Name") ||
+                txt.getName().equals("Nationality") || txt.getName().equals("Place of Birth") || txt.getName().equals("School") || txt.getName().equals("Country");
+    }
+    
+    // Helper: returns true if the string contains digits only
+    private boolean isDigits(String value)
+    {
+        if(value.isEmpty())
+        {
+            return false;
+        }
+        
+        for (int i = 0; i < value.length(); i++)
+        {
+            if(!Character.isDigit(value.charAt(i)))
+            {
+                return false;
+            }
+        }
+        
+        return true;
+    }
+    
+    // Helper: returns true if the string contains letters only (spaces allowed)
+    private boolean isLetters(String value)
+    {
+        if(value.isEmpty())
+        {
+            return false;
+        }
+        
+        for (int i = 0; i < value.length(); i++)
+        {
+            if(!Character.isAlphabetic(value.charAt(i)))
+            {
+                if(value.charAt(i) == ' ' || value.charAt(i) == '-')
+                {
+                    continue;
+                }
+                
+                return false;
+            }           
+        }
+        
+        return true;
+    }
+
     
     private void cmbBirthDayActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbBirthDayActionPerformed
         // TODO add your handling code here:
